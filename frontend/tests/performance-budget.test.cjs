@@ -47,8 +47,11 @@ test('six scientific labs are separate production chunks, not embedded in initia
     }
     const initialGzip = gzipSync(readFileSync(path.join(js, entry[0])), {level: 9}).length;
     // A total-bundle budget alone would hide accidental reintroduction of
-    // eager code. The formerly monolithic guest build was ~104 KiB gzipped.
-    assert.ok(initialGzip <= 95 * 1024,
+    // eager code. The formerly monolithic guest build was ~104 KiB gzipped
+    // with React Router 6. React Router 7 (needed for its security fixes)
+    // adds ~7 KiB to the entry (95,588 -> 102,703 bytes measured), so the
+    // budget moves by that much; a monolithic build would now be ~111 KiB.
+    assert.ok(initialGzip <= 101 * 1024,
         'Initial guest entry unexpectedly contains heavy laboratory code: ' + initialGzip);
     const html = readFileSync(path.join(root, 'index.html'), 'utf8');
     for (const name of names) {

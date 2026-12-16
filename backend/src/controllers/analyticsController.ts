@@ -46,10 +46,11 @@ export const getEquipmentCases = async (
         }
         const now = new Date();
         const from = new Date(now.getTime() - days * 86400000);
+        // `as const` keeps the literal values that Mongoose 9's typed filters require.
         const openFilter = {
             type: { $in: ['incident', 'maintenance'] },
             status: { $ne: 'resolved' },
-        };
+        } as const;
         // Show unresolved work outside this period without changing the
         // creation-date cohort represented in the equipment ranking.
         const [cases, olderOpenCases, undatedOpenCases, futureDatedOpenCases] = await Promise.all([

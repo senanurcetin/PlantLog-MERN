@@ -1,6 +1,8 @@
 import mongoose, { Schema, Document } from 'mongoose';
 
 export interface IUser extends Document {
+    /** String form of _id. Mongoose 9 still adds this virtual but no longer types it on Document. */
+    id: string;
     name: string;
     email: string;
     password?: string;

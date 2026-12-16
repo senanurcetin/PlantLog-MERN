@@ -23,9 +23,9 @@ const assetFields = ['name', 'serialNumber', 'category', 'status', 'location', '
 const logFields = ['type', 'title', 'description', 'status', 'metrics'] as const;
 const metricFields = ['temperature', 'pressure', 'hoursOperated'] as const;
 const assetLimits: Record<string, number> = { name: 120, serialNumber: 100, location: 160 };
-const assetCategories = ['machinery', 'vehicle', 'equipment', 'other'];
+const assetCategories: readonly string[] = ['machinery', 'vehicle', 'equipment', 'other'] as const;
 const assetStatuses = ['operational', 'maintenance', 'decommissioned'];
-const logTypes = ['operation', 'maintenance', 'incident', 'inspection'];
+const logTypes: readonly string[] = ['operation', 'maintenance', 'incident', 'inspection'] as const;
 const logStatuses = ['open', 'acknowledged', 'in_progress', 'resolved'];
 
 const parseCalendarDate = (value: unknown): Date => {
@@ -139,6 +139,14 @@ export const sanitizeRegistration = (input: unknown) => {
  * Server-owned author, asset reference, status history, and lifecycle times
  * must never be accepted from the request body.
  */
+// Literal types for validated values, so they satisfy Mongoose 9's typed model fields.
+type LogType = 'operation' | 'maintenance' | 'incident' | 'inspection';
+type AssetCategory = 'machinery' | 'vehicle' | 'equipment' | 'other';
+type LogMetrics = { temperature?: number; pressure?: number; hoursOperated?: number };
+const isLogType = (value: string): value is LogType => logTypes.includes(value);
+const isAssetCategory = (value: unknown): value is AssetCategory =>
+    typeof value === 'string' && assetCategories.includes(value);
+
 export const sanitizeLogCreation = (input: unknown) => {
     const fields = pickAllowed(input, ['assetId', 'type', 'title', 'description', 'status', 'metrics']);
     const requiredText = (key: 'assetId' | 'type' | 'title' | 'description'): string => {
@@ -150,7 +158,7 @@ export const sanitizeLogCreation = (input: unknown) => {
     };
     const assetId = requiredText('assetId');
     const type = requiredText('type');
-    if (!['operation', 'maintenance', 'incident', 'inspection'].includes(type)) {
+    if (!isLogType(type)) {
         throw new InvalidPayloadError('Unsupported log type');
     }
     const title = requiredText('title');
@@ -162,7 +170,8 @@ export const sanitizeLogCreation = (input: unknown) => {
         throw new InvalidPayloadError('A new log entry must start in open status');
     }
     const metrics = fields.metrics === undefined
-        ? undefined : pickLogUpdate({ metrics: fields.metrics }).metrics;
+        // pickLogUpdate has checked every key and that each value is a finite number.
+        ? undefined : pickLogUpdate({ metrics: fields.metrics }).metrics as LogMetrics;
     return { assetId, type, title, description, metrics };
 };
 
@@ -182,8 +191,7 @@ export const sanitizeAssetCreation = (input: unknown) => {
     const serialNumber = required('serialNumber', 100);
     const location = required('location', 160);
     const category = fields.category;
-    if (typeof category !== 'string' ||
-        !['machinery', 'vehicle', 'equipment', 'other'].includes(category)) {
+    if (!isAssetCategory(category)) {
         throw new InvalidPayloadError('Unsupported asset category');
     }
     // Only a supervisor/admin can subsequently change a new asset's status.
