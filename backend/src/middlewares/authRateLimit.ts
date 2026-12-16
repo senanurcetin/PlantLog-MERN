@@ -89,7 +89,9 @@ export const mongoRateLimitStore: RateLimitStore = {
                     resetAt: { $cond: [expired, new Date(now + windowMs), '$resetAt'] },
                 },
             }],
-            { upsert: true, new: true, lean: true },
+            // Mongoose 9 rejects array (pipeline) updates unless updatePipeline is set;
+            // the rejection would silently drop to the per-process limiter below.
+            { upsert: true, returnDocument: 'after', lean: true, updatePipeline: true },
         ).exec();
         if (!doc) throw new Error('rate limit store returned no document');
         return { count: doc.count, resetAt: new Date(doc.resetAt).getTime() };
