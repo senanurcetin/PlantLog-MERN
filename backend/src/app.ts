@@ -25,8 +25,9 @@ app.set('trust proxy', resolveTrustProxyHops() || false);
 app.use(helmet());
 app.use(cors({
     origin: resolveAllowedOrigins(),
-    // Bearer tokens travel in Authorization; this demo does not use cookies.
-    credentials: false,
+    // Browser sessions use an HttpOnly SameSite=Strict cookie (#60), so the
+    // explicit allowlist above may send credentials. Never combine with '*'.
+    credentials: true,
     maxAge: 600,
 }));
 

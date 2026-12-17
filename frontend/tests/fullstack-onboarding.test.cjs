@@ -70,16 +70,24 @@ test('operator onboarding, asset, incident, lifecycle and analytics in Chromium 
             await page.getByLabel('Confirm password').fill(password);
             await page.getByRole('button', { name: 'Create operator account' }).click();
             await page.getByRole('heading', { name: 'Welcome back, Browser CI Operator' }).waitFor();
-            // Bearer credentials must live in the active tab, not durable
-            // localStorage accessible to unrelated future browser sessions.
-            const registeredToken = await page.evaluate(() => {
-                const local = window.localStorage.getItem('auth-storage');
-                const active = window.sessionStorage.getItem('auth-storage');
-                if (local !== null || !active) return null;
-                return JSON.parse(active).state.token;
-            });
-            assert.ok(typeof registeredToken === 'string' && registeredToken.length > 50,
-                'Session must be tab-scoped and contain an authenticated bearer');
+            // The session JWT must live only in an HttpOnly cookie (#60):
+            // nothing readable by page scripts may contain it.
+            const sessionCookies = (await page.context().cookies())
+                .filter(cookie => cookie.name === 'plantlog_session' && cookie.domain === 'localhost');
+            assert.equal(sessionCookies.length, 1, 'Registration must set the session cookie');
+            const [sessionCookie] = sessionCookies;
+            assert.equal(sessionCookie.httpOnly, true);
+            assert.equal(sessionCookie.sameSite, 'Strict');
+            assert.equal(sessionCookie.path, '/api');
+            assert.ok(sessionCookie.value.length > 50);
+            const scriptVisible = await page.evaluate(() => [
+                document.cookie,
+                window.localStorage.getItem('auth-storage') || '',
+                window.sessionStorage.getItem('auth-storage') || '',
+            ].join('|'));
+            assert.equal(scriptVisible.includes(sessionCookie.value), false,
+                'Page scripts must not be able to read the session JWT');
+            assert.equal(await page.evaluate(() => window.localStorage.getItem('auth-storage')), null);
 
             const applicationLogo = page.getByRole('img', { name: 'NEXUS' }).first();
             assert.equal(await applicationLogo.evaluate(img => img.complete && img.naturalWidth > 0), true,
@@ -158,17 +166,19 @@ test('operator onboarding, asset, incident, lifecycle and analytics in Chromium 
             await page.getByRole('button', { name: 'Sign out' }).click();
             await page.getByRole('heading', { name: 'Industrial E-Logbook' }).waitFor();
             assert.equal(await page.evaluate(() => window.sessionStorage.getItem('auth-storage')),
-                null, 'Logout must discard the active tab bearer');
+                null, 'Logout must discard the active tab session state');
             assert.equal(await page.evaluate(() => window.localStorage.getItem('auth-storage')),
                 null, 'Logout must not leave legacy localStorage credentials');
-            const replayStatus = await page.evaluate(async bearer => {
-                const response = await fetch('http://localhost:5000/api/auth/me', {
-                    headers: { Authorization: 'Bearer ' + bearer },
-                });
-                return response.status;
-            }, registeredToken);
-            assert.equal(replayStatus, 401,
-                'Signing out must invalidate the previously issued bearer server-side');
+            assert.equal((await page.context().cookies())
+                .some(cookie => cookie.name === 'plantlog_session'), false,
+            'Logout must clear the session cookie');
+            // Replay the captured cookie outside the browser: the server must
+            // have revoked it, not just the browser forgotten it.
+            const replay = await fetch('http://localhost:5000/api/auth/me', {
+                headers: { Cookie: 'plantlog_session=' + sessionCookie.value },
+            });
+            assert.equal(replay.status, 401,
+                'Signing out must invalidate the previously issued session server-side');
 
             await page.getByPlaceholder('Email address').fill(email);
             await page.getByPlaceholder('Password').fill('deliberately-incorrect');

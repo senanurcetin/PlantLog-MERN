@@ -4,16 +4,19 @@ import { useAuthStore } from '../store/authStore';
 // Create Axios Instance
 const api = axios.create({
     baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+    // The session JWT is an HttpOnly, SameSite=Strict cookie set by the API.
+    withCredentials: true,
     headers: {
         'Content-Type': 'application/json',
     },
 });
 
-// Request Interceptor: Attach JWT Token to headers
+const SAFE_METHODS = new Set(['get', 'head', 'options']);
+
+// Request Interceptor: attach the anti-CSRF header to state-changing requests.
 api.interceptors.request.use(
     (config) => {
         const auth = useAuthStore.getState();
-        const token = auth.token;
         // Keep the originating session identity local to the request config;
         // no browser-visible header or server-side session marker is needed.
         (config as typeof config & { _plantlogSessionEpoch?: number })._plantlogSessionEpoch =
@@ -21,8 +24,14 @@ api.interceptors.request.use(
         const path = String(config.url || '');
         // Public login/registration must not accidentally carry a former session.
         const publicAuth = /^\/auth\/(?:login|register)(?:\?|$)/.test(path);
-        if (token && !publicAuth) config.headers.set('Authorization', `Bearer ${token}`);
-        else config.headers.delete('Authorization');
+        const method = String(config.method || 'get').toLowerCase();
+        if (auth.csrfToken && !publicAuth && !SAFE_METHODS.has(method)) {
+            config.headers.set('X-CSRF-Token', auth.csrfToken);
+        } else {
+            config.headers.delete('X-CSRF-Token');
+        }
+        // Never send a bearer from the browser; the cookie carries the session.
+        config.headers.delete('Authorization');
         return config;
     },
     (error) => {
@@ -37,14 +46,11 @@ api.interceptors.response.use(
     },
     (error) => {
         // An earlier 401 must not log out a different/newer session.
-        // Only a request sent with the currently active bearer can expire it.
+        // Only a request sent during the currently active session can expire it.
         const requestUrl = String(error.config?.url || '');
         const isPublicAuth = /^\/auth\/(?:login|register)(?:\?|$)/.test(requestUrl);
-        const authorization = error.config?.headers?.get?.('Authorization') ??
-            error.config?.headers?.Authorization;
         const active = useAuthStore.getState();
-        if (error.response?.status === 401 && !isPublicAuth && active.token &&
-            authorization === `Bearer ${active.token}` &&
+        if (error.response?.status === 401 && !isPublicAuth && active.isAuthenticated &&
             error.config?._plantlogSessionEpoch === active.sessionEpoch) {
             useAuthStore.getState().logout();
             // ProtectedRoute redirects; avoid a hard reload and stale-page flash.

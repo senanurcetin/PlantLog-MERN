@@ -8,16 +8,18 @@ Email [senanur.cetin.work@gmail.com](mailto:senanur.cetin.work@gmail.com) with s
 
 This industrial logbook is a demonstration, **not a hardened production CMMS**. Compose maps **database, API and frontend ports to host loopback only** and startup requires a JWT secret. A standalone API binds to loopback unless explicitly launched inside a trusted, private container network. Dedicated liveness and DB-connection-state readiness endpoints exist, but they are not operational certification. API signing and verification reject known placeholder or short keys.
 
-For any future deployment outside an isolated development machine, at minimum: keep the database private, set a strong unique JWT secret via a secret manager, use TLS and restricted ingress, review the authentication rate limits (login/signup counts are shared through MongoDB across API instances with a TTL-bounded collection; set `TRUST_PROXY_HOPS` to the exact number of reverse proxies in front of the API, otherwise forwarded headers are ignored), review browser token persistence and implement revocation, validate role authorization, verify audit retention and review logs for sensitive information. All external-release gates are currently **HOLD**; see [the pre-production readiness matrix](docs/preproduction-readiness.md). Do not load real industrial incidents, personnel details or regulated records into the public demo.
+For any future deployment outside an isolated development machine, at minimum: keep the database private, set a strong unique JWT secret via a secret manager, use TLS and restricted ingress, review the authentication rate limits (login/signup counts are shared through MongoDB across API instances with a TTL-bounded collection; set `TRUST_PROXY_HOPS` to the exact number of reverse proxies in front of the API, otherwise forwarded headers are ignored), review the cookie session and CSRF settings, validate role authorization, verify audit retention and review logs for sensitive information. All external-release gates are currently **HOLD**; see [the pre-production readiness matrix](docs/preproduction-readiness.md). Do not load real industrial incidents, personnel details or regulated records into the public demo.
 
 **Local identity-session controls:** authenticated JWTs carry a version and
 role bound to the MongoDB account, with explicit issuer/audience and a
 default eight-hour expiry. `POST /api/auth/logout` atomically revokes every
 previous token for that account; stale-role tokens must reauthenticate.
-Browser credentials are stored in tab-scoped `sessionStorage`, not
-`localStorage`. They remain accessible to JavaScript and require an
-application-origin XSS assessment. If logout cannot reach the server, local
-credentials are cleared but the remote bearer may survive until expiry.
+In the browser the JWT lives only in an `HttpOnly`, `Secure`,
+`SameSite=Strict` cookie that page scripts cannot read, and state-changing
+requests also need an `X-CSRF-Token` header bound to the account session.
+An application-origin XSS can still act within an open page, so an XSS
+assessment remains necessary. If logout cannot reach the server, the local
+session is cleared but the remote session may survive until expiry.
 This does not constitute device-specific revocation or independent
 production security assurance.
 

@@ -27,16 +27,15 @@ const Layout = () => {
         // credentials belonging to a different, more recently signed-in user.
         const original = useAuthStore.getState();
         try {
-            if (original.token) {
+            if (original.isAuthenticated) {
                 await api.post('/auth/logout', {}, { timeout: 4000 });
             }
         } catch {
-            // A network failure can leave the signed bearer token valid at the
-            // API until expiry. Do not claim remote revocation on failure.
+            // A network failure can leave the signed session valid at the API
+            // until expiry. Do not claim remote revocation on failure.
         } finally {
             const current = useAuthStore.getState();
-            if (current.token === original.token &&
-                current.sessionEpoch === original.sessionEpoch) {
+            if (current.sessionEpoch === original.sessionEpoch) {
                 logout();
                 navigate('/login', { replace: true });
             }
