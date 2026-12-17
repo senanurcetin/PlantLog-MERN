@@ -82,17 +82,33 @@ execution is made until an actual engine check is recorded.
   increments the user-level token version. This revokes **all previously
   issued bearer tokens for the account**, not just the active tab or one
   device. A concurrent or replayed logout cannot increment it twice.
-- **Frontend:** credentials are kept in JavaScript-accessible
-  `sessionStorage` rather than durable `localStorage`. Existing legacy
-  localStorage credentials are removed when the application loads. Logout
-  requests server revocation and always clears local credentials even if
-  the request fails; **offline logout does not guarantee remote revocation**
+- **Browser session (#60, decision):** the browser never stores the JWT.
+  Login and registration set it as a `plantlog_session` cookie with
+  `HttpOnly`, `Secure`, `SameSite=Strict` and `Path=/api`, so page scripts
+  cannot read it. Because cookies are ambient credentials, every
+  state-changing cookie request must also send an `X-CSRF-Token` header. The
+  token is an HMAC of the account ID and token version, so it differs per
+  account and is invalidated by logout; `GET /api/auth/me` returns it so a
+  reloaded tab can recover it. CORS keeps other origins from reading it.
+  `SESSION_COOKIE_SECURE=false` is an explicit local opt-out for plain-HTTP
+  hosts and is refused in production. The tab keeps only the profile, the
+  sign-in flag and the CSRF token in `sessionStorage`; legacy stored bearer
+  tokens are removed on load.
+- **API clients:** an explicit `Authorization: Bearer` header still works
+  and takes precedence over the cookie. Bearer requests need no CSRF token
+  because a cross-site page cannot set that header. The login and
+  registration responses keep the `token` field for these clients; the web
+  app ignores it.
+- **Logout:** clears the cookie whatever the outcome and revokes the
+  session server-side; offline logout does not guarantee remote revocation
   until the token expires or the server receives a valid logout.
-- **Limitations:** browser token storage still exposes the bearer if a script
-  injection executes in the application origin. No refresh-token family,
-  device-scoped sessions, replay-resistant proof-of-possession, validated
-  SSO, account recovery or signing-key rotation exists. These remain
-  pre-production design questions, not completed release approvals.
+- **Limitations:** an XSS in the application origin can still act as the
+  user while the page is open (it can read the CSRF token), but it can no
+  longer exfiltrate a reusable JWT. The cookie is shared by all tabs of the
+  browser profile, so signing in as another account in one tab replaces the
+  session for the others; their writes then fail CSRF validation. No
+  refresh-token family, device-scoped sessions, validated SSO, account
+  recovery or signing-key rotation exists.
 
 ## Local audit-event prototype
 
@@ -150,7 +166,7 @@ maintenance release with npm supply-chain checks and browser regressions.
 |---|---|---|
 | G01 | Threat model, independent auth/security review, penetration test | **HOLD — not performed** |
 | G02 | TLS, restricted ingress, distributed abuse prevention and WAF policy | **HOLD — local process limits only** |
-| G03 | Session security: isolated storage, session revocation, recovery, key rotation | **HOLD — tab-scoped JS-readable bearer storage; no recovery, device-specific revocation or verified rotation** |
+| G03 | Session security: isolated storage, session revocation, recovery, key rotation | **HOLD — HttpOnly SameSite=Strict cookie session with CSRF header (#60); no recovery, device-specific revocation or verified rotation** |
 | G04 | Audit retention, privacy, personal-data minimization, GDPR/KVKK review | **HOLD — minimal 30-day TTL prototype implemented, but unreviewed retention, deletion and legal compliance** |
 | G05 | Database backup/restore, disaster recovery and credential rotation drill | **HOLD — synthetic same-container logical restore tested in CI; real recovery, RTO/RPO and key rotation unverified** |
 | G06 | Load, soak, availability and concurrency benchmarks, error budgets | **HOLD — bounded 150-request localhost observation and two-writer CAS tested; no capacity/soak/SLO evidence** |

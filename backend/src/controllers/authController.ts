@@ -5,6 +5,7 @@ import bcrypt from 'bcryptjs';
 import { AuthRequest } from '../middlewares/authMiddleware';
 import { sanitizeRegistration, sanitizeLogin } from '../utils/inputPolicy';
 import { isSelfRegistrationEnabled } from '../utils/registrationPolicy';
+import { clearSessionCookie, csrfTokenFor, setSessionCookie } from '../utils/sessionCookie';
 
 // @desc    Register a new user
 // @route   POST /api/auth/register
@@ -39,12 +40,17 @@ export const registerUser = async (req: Request, res: Response, next: NextFuncti
 
         if (user) {
             res.locals.auditActorId = user.id;
+            const token = generateToken(user.id, user.tokenVersion, user.role);
+            // Browsers use the HttpOnly cookie; `token` stays for API clients.
+            setSessionCookie(res, token);
+            res.setHeader('Cache-Control', 'no-store');
             res.status(201).json({
                 _id: user.id,
                 name: user.name,
                 email: user.email,
                 role: user.role,
-                token: generateToken(user.id, user.tokenVersion, user.role),
+                token,
+                csrfToken: csrfTokenFor(user.id, user.tokenVersion),
             });
         } else {
             res.status(400);
@@ -72,12 +78,17 @@ export const loginUser = async (req: Request, res: Response, next: NextFunction)
             }
 
             res.locals.auditActorId = user.id;
+            const token = generateToken(user.id, user.tokenVersion, user.role);
+            // Browsers use the HttpOnly cookie; `token` stays for API clients.
+            setSessionCookie(res, token);
+            res.setHeader('Cache-Control', 'no-store');
             res.json({
                 _id: user.id,
                 name: user.name,
                 email: user.email,
                 role: user.role,
-                token: generateToken(user.id, user.tokenVersion, user.role),
+                token,
+                csrfToken: csrfTokenFor(user.id, user.tokenVersion),
             });
         } else {
             res.status(401);
@@ -99,11 +110,17 @@ export const getMe = async (req: AuthRequest, res: Response, next: NextFunction)
         }
         // Project only the UI-facing profile. No hash, token version,
         // internal Mongoose fields, or other users' credentials.
+        res.setHeader('Cache-Control', 'no-store');
         res.status(200).json({
             _id: req.user._id,
             name: req.user.name,
             email: req.user.email,
             role: req.user.role,
+            // Lets a reloaded tab recover its CSRF token from the cookie session.
+            // CORS keeps other origins from reading this response.
+            ...(req.authTransport === 'cookie'
+                ? { csrfToken: csrfTokenFor(req.user.id, req.user.tokenVersion) }
+                : {}),
         });
     } catch (error) {
         next(error);
@@ -126,6 +143,8 @@ export const logoutUser = async (
             { _id: req.user._id, tokenVersion: req.user.tokenVersion },
             { $inc: { tokenVersion: 1 } },
         );
+        // The browser cookie is dropped whatever the revocation outcome.
+        clearSessionCookie(res);
         if (result.modifiedCount !== 1) {
             res.status(401);
             throw new Error('Session has already been revoked');

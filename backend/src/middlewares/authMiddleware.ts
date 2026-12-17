@@ -4,20 +4,42 @@ import User, { IUser } from '../models/User';
 import { getJwtSecret } from '../utils/jwtSecret';
 import { tokenIssuer, tokenAudience } from '../utils/generateToken';
 import { canManageAssets } from '../utils/authorization';
+import {
+    CSRF_HEADER, isValidCsrfToken, readSessionCookie, requiresCsrf,
+} from '../utils/sessionCookie';
 
 export interface AuthRequest extends Request {
     user?: IUser;
+    /** How this request authenticated: API bearer or browser session cookie. */
+    authTransport?: 'bearer' | 'cookie';
 }
 
 export const protect = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
-    const match = /^Bearer (\S+)$/.exec(req.headers.authorization || '');
-    if (!match) {
+    // An explicit Authorization header always wins. A bearer header is never
+    // attached automatically by a browser, so it needs no CSRF token.
+    const authorization = req.headers.authorization;
+    const match = /^Bearer (\S+)$/.exec(authorization || '');
+    let token: string | undefined;
+    let transport: 'bearer' | 'cookie';
+    if (authorization !== undefined) {
+        if (!match) {
+            res.status(401);
+            next(new Error('Not authorized, no valid bearer token'));
+            return;
+        }
+        token = match[1];
+        transport = 'bearer';
+    } else {
+        token = readSessionCookie(req);
+        transport = 'cookie';
+    }
+    if (!token) {
         res.status(401);
-        next(new Error('Not authorized, no valid bearer token'));
+        next(new Error('Not authorized, no session'));
         return;
     }
     try {
-        const decoded = jwt.verify(match[1], getJwtSecret(), {
+        const decoded = jwt.verify(token, getJwtSecret(), {
             algorithms: ['HS256'], issuer: tokenIssuer, audience: tokenAudience,
         });
         if (typeof decoded === 'string' || typeof decoded.id !== 'string' ||
@@ -35,7 +57,15 @@ export const protect = async (req: AuthRequest, res: Response, next: NextFunctio
             next(new Error('Not authorized, account unavailable'));
             return;
         }
+        // Cookies are ambient credentials: writes must prove same-origin intent.
+        if (transport === 'cookie' && requiresCsrf(req.method) &&
+            !isValidCsrfToken(req.headers[CSRF_HEADER], user.id, user.tokenVersion)) {
+            res.status(403);
+            next(new Error('Missing or invalid CSRF token'));
+            return;
+        }
         req.user = user;
+        req.authTransport = transport;
         next();
     } catch {
         res.status(401);

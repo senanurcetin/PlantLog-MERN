@@ -10,34 +10,50 @@ interface User {
 
 interface AuthState {
     user: User | null;
-    token: string | null;
+    /**
+     * Anti-CSRF token for state-changing requests. The session JWT itself
+     * lives only in an HttpOnly cookie that page scripts cannot read (#60).
+     */
+    csrfToken: string | null;
     isAuthenticated: boolean;
     /** Increments for each login, account switch or logout. */
     sessionEpoch: number;
-    setCredentials: (user: User, token: string) => void;
+    setCredentials: (user: User, csrfToken: string) => void;
     logout: () => void;
 }
 
-// Drop legacy localStorage credentials on first load. Version-bound server
-// tokens issued by older builds are also rejected during verification.
+// Drop legacy credentials on first load: older builds kept the bearer JWT in
+// localStorage or sessionStorage. Version-bound server tokens issued by older
+// builds are also rejected during verification.
 if (typeof window !== 'undefined') {
     try { window.localStorage.removeItem('auth-storage'); } catch { /* storage blocked */ }
+    try {
+        const stored = window.sessionStorage.getItem('auth-storage');
+        if (stored && JSON.parse(stored)?.state?.token !== undefined) {
+            window.sessionStorage.removeItem('auth-storage');
+        }
+    } catch { /* storage blocked or unparsable */ }
 }
+
+/** Keep only UI profile fields; never persist a token that an API returned. */
+const profileOf = (user: User): User => ({
+    _id: user._id, name: user.name, email: user.email, role: user.role,
+});
 
 export const useAuthStore = create<AuthState>()(
     persist(
         (set) => ({
             user: null,
-            token: null,
+            csrfToken: null,
             isAuthenticated: false,
             sessionEpoch: 0,
-            setCredentials: (user, token) => set((state) => ({
-                user, token, isAuthenticated: true,
+            setCredentials: (user, csrfToken) => set((state) => ({
+                user: profileOf(user), csrfToken, isAuthenticated: true,
                 sessionEpoch: state.sessionEpoch + 1,
             })),
             logout: () => {
                 set((state) => ({
-                    user: null, token: null, isAuthenticated: false,
+                    user: null, csrfToken: null, isAuthenticated: false,
                     sessionEpoch: state.sessionEpoch + 1,
                 }));
                 // Persisted credentials must not remain after explicit sign-out.
@@ -48,11 +64,11 @@ export const useAuthStore = create<AuthState>()(
         }),
         {
             name: 'auth-storage',
-            // Tab-scoped persistence prevents bearer reuse by unrelated browser
-            // sessions. Still JavaScript-readable: not an HttpOnly cookie.
+            // Tab-scoped UI state only: profile, sign-in flag and CSRF token.
+            // No bearer JWT is stored anywhere readable by page scripts.
             storage: createJSONStorage(() => sessionStorage),
-            partialize: ({ user, token, isAuthenticated }) => ({
-                user, token, isAuthenticated,
+            partialize: ({ user, csrfToken, isAuthenticated }) => ({
+                user, csrfToken, isAuthenticated,
             }),
         }
     )

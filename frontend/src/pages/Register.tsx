@@ -44,7 +44,7 @@ const Register = () => {
                 email: email.trim().toLowerCase(),
                 password,
             });
-            setCredentials(response.data, response.data.token);
+            setCredentials(response.data, response.data.csrfToken);
             navigate('/dashboard', { replace: true });
         } catch (caught: unknown) {
             const failure = caught as { response?: { data?: { message?: string } } };

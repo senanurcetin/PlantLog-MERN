@@ -52,7 +52,9 @@ test('authenticated registry lifecycle with MongoDB', { timeout: 60000 }, async 
         headers: { Origin: 'http://localhost:5173' },
     });
     assert.equal(allowedCors.headers.get('access-control-allow-origin'), 'http://localhost:5173');
-    assert.equal(allowedCors.headers.get('access-control-allow-credentials'), null);
+    // Browser sessions use an HttpOnly cookie (#60): only allowlisted origins
+    // may send credentials, and the origin is echoed, never '*'.
+    assert.equal(allowedCors.headers.get('access-control-allow-credentials'), 'true');
     const blockedCors = await fetch(base + '/health', {
         headers: { Origin: 'https://unauthorized.example' },
     });
@@ -560,6 +562,55 @@ test('authenticated registry lifecycle with MongoDB', { timeout: 60000 }, async 
             assert.equal(Object.prototype.hasOwnProperty.call(event, key), false);
         }
     }
+
+    // Browser cookie session (#60), on a separate account so the audit
+    // assertions above are unaffected. The JWT travels only in an HttpOnly,
+    // SameSite=Strict cookie; writes additionally need the CSRF header.
+    const cookieLogin = await fetch(base + '/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: longTld, password }),
+    });
+    assert.equal(cookieLogin.status, 200);
+    assert.equal(cookieLogin.headers.get('cache-control'), 'no-store');
+    const setCookie = cookieLogin.headers.getSetCookie()
+        .find(value => value.startsWith('plantlog_session='));
+    assert.ok(setCookie, 'login must set the session cookie');
+    for (const attribute of [/; HttpOnly/i, /; Secure/i, /; SameSite=Strict/i, /; Path=\/api/i]) {
+        assert.match(setCookie, attribute);
+    }
+    const loginBody = await cookieLogin.json();
+    assert.match(loginBody.csrfToken, /^[A-Za-z0-9_-]{43}$/);
+    const sessionCookie = setCookie.split(';')[0];
+    const viaCookie = async (method, path, body, csrf) => {
+        const result = await fetch(base + path, {
+            method,
+            headers: {
+                Cookie: sessionCookie,
+                ...(body ? { 'Content-Type': 'application/json' } : {}),
+                ...(csrf ? { 'X-CSRF-Token': csrf } : {}),
+            },
+            ...(body ? { body: JSON.stringify(body) } : {}),
+        });
+        return { status: result.status, headers: result.headers,
+            data: result.status === 204 ? null : await result.json() };
+    };
+    const cookieMe = await viaCookie('GET', '/auth/me');
+    assert.equal(cookieMe.status, 200);
+    assert.equal(cookieMe.data.csrfToken, loginBody.csrfToken,
+        'a reloaded tab can recover its CSRF token from the cookie session');
+    assert.equal((await viaCookie('GET', '/assets')).status, 200);
+    // State-changing cookie requests without a valid CSRF token are refused.
+    assert.equal((await viaCookie('POST', '/auth/logout', {})).status, 403);
+    assert.equal((await viaCookie('POST', '/auth/logout', {}, 'forged')).status, 403);
+    assert.equal((await viaCookie('POST', '/auth/logout', {}, cookieMe.data.csrfToken.slice(1) + 'A')).status, 403);
+    const cookieLogout = await viaCookie('POST', '/auth/logout', {}, loginBody.csrfToken);
+    assert.equal(cookieLogout.status, 204);
+    const cleared = cookieLogout.headers.getSetCookie()
+        .find(value => value.startsWith('plantlog_session='));
+    assert.ok(cleared && /Expires=Thu, 01 Jan 1970/i.test(cleared), 'logout must clear the cookie');
+    // The revoked session cookie cannot be replayed.
+    assert.equal((await viaCookie('GET', '/auth/me')).status, 401);
 
     // Only supervisors/admins can inspect the append-only, bounded history.
     const first = await api('GET', '/audit?limit=2', reviewer);

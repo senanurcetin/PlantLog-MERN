@@ -21,7 +21,7 @@ const Login = () => {
 
         try {
             const response = await api.post('/auth/login', { email, password });
-            setCredentials(response.data, response.data.token);
+            setCredentials(response.data, response.data.csrfToken);
             navigate('/dashboard');
         } catch (err: any) {
             setError(err.response?.data?.message || 'Invalid credentials');

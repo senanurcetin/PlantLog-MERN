@@ -115,9 +115,36 @@ test('a mutation finishing after account switch cannot change the new registry',
     assert.equal(f.assets.getState().isLoading, false);
 });
 
-test('authenticated store never persists bearer credentials in localStorage', () => {
+test('authenticated store never persists bearer credentials in browser storage', () => {
     const content = readFileSync(path.join(__dirname, '../src/store/authStore.ts'), 'utf8');
     assert.match(content, /storage: createJSONStorage\(\(\) => sessionStorage\)/);
     assert.match(content, /window\.localStorage\.removeItem\('auth-storage'\)/);
     assert.doesNotMatch(content, /storage: createJSONStorage\(\(\) => localStorage\)/);
+    // Only UI state and the CSRF token are persisted; no JWT field exists (#60).
+    assert.match(content, /partialize: \(\{ user, csrfToken, isAuthenticated \}\)/);
+    assert.doesNotMatch(content, /\btoken: string/);
+});
+
+test('credentials from an API response keep only profile fields', () => {
+    const f = fixture();
+    f.auth.getState().setCredentials({
+        _id: 'a', name: 'A', email: 'a@example.com', role: 'operator',
+        token: 'header.payload.signature', csrfToken: 'csrf-A',
+    }, 'csrf-A');
+    const state = f.auth.getState();
+    assert.deepEqual(state.user, { _id: 'a', name: 'A', email: 'a@example.com', role: 'operator' });
+    assert.equal(state.csrfToken, 'csrf-A');
+    assert.equal(state.isAuthenticated, true);
+    assert.equal(JSON.stringify(state).includes('header.payload.signature'), false);
+    state.logout();
+    assert.equal(f.auth.getState().csrfToken, null);
+    assert.equal(f.auth.getState().isAuthenticated, false);
+});
+
+test('API client uses the cookie session and never sends a browser bearer', () => {
+    const content = readFileSync(path.join(__dirname, '../src/services/api.ts'), 'utf8');
+    assert.match(content, /withCredentials: true/);
+    assert.match(content, /config\.headers\.set\('X-CSRF-Token', auth\.csrfToken\)/);
+    assert.match(content, /config\.headers\.delete\('Authorization'\)/);
+    assert.doesNotMatch(content, /headers\.set\('Authorization'/);
 });
