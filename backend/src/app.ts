@@ -12,6 +12,7 @@ import healthRoutes from './routes/healthRoutes';
 import auditRoutes from './routes/auditRoutes';
 import { captureAuditTrail } from './middlewares/auditTrail';
 import { resolveTrustProxyHops } from './utils/trustProxy';
+import { mountFrontend, resolveFrontendDist } from './utils/frontendStatic';
 
 dotenv.config();
 
@@ -61,6 +62,10 @@ app.use('/api/assets', assetRoutes);
 app.use('/api/logs', logEntryRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/audit', auditRoutes);
+
+// Single-service public demo: the API process also serves the built web app.
+const frontendDist = resolveFrontendDist();
+if (frontendDist) mountFrontend(app, frontendDist);
 
 // Global Error Handler Integration
 app.use(errorHandler);

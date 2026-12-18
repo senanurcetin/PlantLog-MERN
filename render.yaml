@@ -1,0 +1,32 @@
+# Public demo on Render's free plan: one web service (API + built web app).
+# MongoDB lives on MongoDB Atlas (free M0). Set MONGO_URI in the Render
+# dashboard; it is never committed. See docs/public-demo-deployment.md.
+services:
+  - type: web
+    name: plantlog-nexus
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/render/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health/ready
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: API_BIND_HOST
+        value: 0.0.0.0
+      - key: PLANTLOG_MANAGED_PLATFORM
+        value: render
+      # Render's edge is the single proxy in front of the container.
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRE
+        value: 8h
+      - key: MONGO_URI
+        sync: false
+      - key: REGISTRATION_ENABLED
+        value: "true"
+      - key: CORS_ORIGINS
+        sync: false

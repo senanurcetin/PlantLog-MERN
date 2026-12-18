@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "scope": "Pre-production CI; package manifest and canonical npm registry only",
+  "releaseAuthorized": false,
+  "productionSupplyChainCertified": false,
+  "projects": [
+    {
+      "project": "backend",
+      "lockfileSha256": "eee848de6c7c01b4ad69c95ab2fa1e9e08e53e1de344b64096eeea762db67803",
+      "totalLockedPackages": 170,
+      "registry": "https://registry.npmjs.org/",
+      "verifiedSha512": true,
+      "runtimeAudit": {
+        "vulnerabilityCounts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 2,
+          "high": 0,
+          "critical": 0
+        },
+        "highOrCritical": 0,
+        "affectedPackageNames": [
+          "qs",
+          "semver"
+        ]
+      },
+      "fullDependencyAudit": {
+        "vulnerabilityCounts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 4,
+          "high": 0,
+          "critical": 0
+        },
+        "highOrCritical": 0,
+        "affectedPackageNames": [
+          "minimatch",
+          "nodemon",
+          "qs",
+          "semver"
+        ]
+      },
+      "runtimeSbom": {
+        "format": "CycloneDX",
+        "specification": "1.5",
+        "components": 106
+      }
+    },
+    {
+      "project": "frontend",
+      "lockfileSha256": "35becf36926a0d206f14fe67d25225317dd478a1c783ca38e03ea399803263b2",
+      "totalLockedPackages": 333,
+      "registry": "https://registry.npmjs.org/",
+      "verifiedSha512": true,
+      "runtimeAudit": {
+        "vulnerabilityCounts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "highOrCritical": 0,
+        "affectedPackageNames": []
+      },
+      "fullDependencyAudit": {
+        "vulnerabilityCounts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 12,
+          "high": 0,
+          "critical": 2
+        },
+        "highOrCritical": 2,
+        "affectedPackageNames": [
+          "@typescript-eslint/eslint-plugin",
+          "@typescript-eslint/parser",
+          "@typescript-eslint/type-utils",
+          "@typescript-eslint/typescript-estree",
+          "@typescript-eslint/utils",
+          "cross-spawn",
+          "eslint",
+          "file-entry-cache",
+          "flat-cache",
+          "glob",
+          "minimatch",
+          "rimraf",
+          "semver",
+          "vite"
+        ]
+      },
+      "runtimeSbom": {
+        "format": "CycloneDX",
+        "specification": "1.5",
+        "components": 35
+      }
+    }
+  ],
+  "policy": {
+    "runtimeHighOrCriticalBlock": true,
+    "developmentDependencyAuditReportedButNotReleaseGated": true,
+    "scannerRegistryFailureFailsCI": true,
+    "result": "PASS"
+  }
+}
