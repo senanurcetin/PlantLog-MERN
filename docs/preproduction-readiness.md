@@ -38,6 +38,12 @@ remains loopback. A standalone API listener otherwise binds to
 ports, networking, containers or proxying this API requires a fresh threat
 assessment; the runtime flag alone is not a perimeter control.
 
+The single-service public demo on Render is the one documented exception:
+`PLANTLOG_MANAGED_PLATFORM=render` together with `NODE_ENV=production`
+allows `API_BIND_HOST=0.0.0.0` so Render's TLS-terminating proxy can reach
+the listener. It serves synthetic data only and does not lift G01/G02; see
+[public-demo-deployment.md](public-demo-deployment.md).
+
 `GET /api/health/live` returns **200** while Express responds, independent
 of MongoDB. `GET /api/health/ready` returns **200** only if Mongoose is in
 ready state and shutdown draining has not started, otherwise **503**.

@@ -1,0 +1,7 @@
+**/node_modules
+**/dist
+**/test-artifacts
+**/.env
+**/.env.*
+.git
+docs/screenshots

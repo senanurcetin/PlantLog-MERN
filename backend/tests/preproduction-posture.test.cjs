@@ -24,6 +24,21 @@ test('non-loopback API listener must be explicitly scoped to private Docker netw
     }
     assert.equal(resolveApiBindHost('0.0.0.0', 'true'), '0.0.0.0');
 });
+test('managed platform bind is an explicit production-only opt-in', () => {
+    assert.equal(resolveApiBindHost('0.0.0.0', undefined, 'render', 'production'), '0.0.0.0');
+    for (const [platform, env] of [
+        ['render', 'development'], ['render', undefined], ['heroku', 'production'],
+        ['', 'production'], ['Render', 'production'],
+    ]) {
+        assert.throws(() => resolveApiBindHost('0.0.0.0', undefined, platform, env),
+            /External API bind prohibited/);
+    }
+    // The opt-in never widens anything except the all-interfaces container bind.
+    assert.throws(() => resolveApiBindHost('192.0.2.1', undefined, 'render', 'production'),
+        /External API bind prohibited/);
+    assert.throws(() => resolveApiBindHost('::', undefined, 'render', 'production'),
+        /External API bind prohibited/);
+});
 test('liveness is independent; readiness fails closed on disconnect and shutdown', () => {
     assert.deepEqual(evaluateReadiness(0, false), { status: 'unavailable', httpStatus: 503 });
     assert.deepEqual(evaluateReadiness(2, false), { status: 'unavailable', httpStatus: 503 });

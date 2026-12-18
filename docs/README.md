@@ -28,6 +28,7 @@ The public NEXUS demo uses fictional data. The local backend documents authentic
 |---|---|
 | [MongoDB integrity](mongodb-integrity-contract.md) | Casefold unique serial index, migration behavior |
 | [Readiness and deployment limitations](preproduction-readiness.md) | Local bind, JWT, recovery and G01–G10 limits |
+| [Public full-stack demo](public-demo-deployment.md) | Render + Atlas free-tier deployment, environment and limits |
 | [Audit diagnostics](audit-trail-protocol.md) | Minimal allowlisted action outcomes, TTL limitations |
 | [Recovery and concurrency](preproduction-recovery-concurrency.md) | Disposable backup/restore and revision conflicts |
 | [Synthetic load and resilience](preproduction-load-resilience.md) | Local HTTP performance and reconnection experiment |
