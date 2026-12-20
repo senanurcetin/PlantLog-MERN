@@ -30,8 +30,9 @@ const mongoose = require('mongoose');
 
 const { EJSON } = mongoose.mongo.BSON;
 const DRILL_PREFIX = 'drill_';
-const INDEX_FIELDS = ['key', 'unique', 'sparse', 'expireAfterSeconds',
-    'partialFilterExpression', 'collation'];
+// Server-generated fields; every other option (text weights, TTL, collation,
+// partial filters...) is part of the index definition and must be restored.
+const INDEX_NOISE = new Set(['v', 'ns']);
 
 /** Errors written by the drill itself; safe to show because they hold no URI. */
 function drillError(message) {
@@ -47,8 +48,8 @@ const canonical = docs => EJSON.stringify(docs, { relaxed: false });
 function indexSpecs(raw) {
     return raw.filter(ix => ix.name !== '_id_').map(ix => {
         const spec = { name: ix.name };
-        for (const field of INDEX_FIELDS) {
-            if (ix[field] !== undefined) spec[field] = ix[field];
+        for (const field of Object.keys(ix).sort()) {
+            if (field !== 'name' && !INDEX_NOISE.has(field)) spec[field] = ix[field];
         }
         return spec;
     }).sort((a, b) => a.name.localeCompare(b.name));
