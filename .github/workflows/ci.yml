@@ -323,12 +323,17 @@ jobs:
       - name: Audit static demo accessibility on desktop and mobile
         run: node --test tests/accessibility-audit.test.cjs
 
+      - name: Audit signed-in screens for accessibility and keyboard use
+        run: node --test tests/signed-in-accessibility.test.cjs
+
       - name: Archive sanitized accessibility findings
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: plantlog-automated-accessibility-evidence
-          path: frontend/test-artifacts/accessibility-audit.json
+          path: |
+            frontend/test-artifacts/accessibility-audit.json
+            frontend/test-artifacts/signed-in-accessibility.json
           if-no-files-found: warn
 
       - name: Preserve failure screenshot

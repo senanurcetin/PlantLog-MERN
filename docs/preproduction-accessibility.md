@@ -1,4 +1,4 @@
-# PlantLog — automated guest accessibility audit
+# PlantLog — automated accessibility audit (guest demo and signed-in app)
 
 **Pre-production engineering evidence, not an accessibility certification.**
 
@@ -33,9 +33,32 @@ announcements, touch targets, zoom at 200%/400%, high-contrast and reduced
 motion modes, assistive technology interoperability and human comprehension
 need separate manual testing. Color and contrast, where reported as automated
 findings, must be reviewed in the actual product design context.
-The authenticated local application is not covered by this static guest-only
-axe job; its browser workflow is tested separately for navigation/CRUD,
-not full WCAG conformance.
+
+## Signed-in screens
+
+`frontend/tests/signed-in-accessibility.test.cjs` covers the authenticated
+application. It starts the built Express API against a disposable local
+MongoDB database and a generated JWT secret, registers a synthetic operator
+through the UI, and runs the same axe tags on **14 states**: login, register,
+empty dashboard, asset registry (empty and with a row), the Register New Asset
+dialog, asset details, the Create Log Entry dialog, the log list with an
+incident and analytics at 1280px, plus dashboard, assets, logs and analytics
+at 390px through the mobile navigation. Serious/critical findings fail CI;
+selectors only (no page text or user data) are written to
+`signed-in-accessibility.json` in the same evidence artifact.
+
+It also checks what axe cannot see:
+
+- the first Tab stop is a visible "Skip to main content" link that moves focus
+  to `main` (WCAG 2.4.1);
+- both dialogs are announced as labelled modal dialogs, take focus on open,
+  keep Tab inside, close on Escape and return focus to the button that opened
+  them (WCAG 2.1.2, 2.4.3, 4.1.2);
+- dialog fields are found by their visible labels (WCAG 1.3.1, 3.3.2);
+- mobile navigation links keep the visible short name in their accessible
+  name (WCAG 2.5.3).
+
+Screen-reader, zoom and contrast-mode testing by a person is still required.
 
 **Release gate G07 remains HOLD** regardless of a green CI accessibility job.
 

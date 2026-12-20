@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAssetStore, type Asset } from '../store/assetStore';
 import { Plus, Search, Download } from 'lucide-react';
 import { filterAssets, assetsToCsv } from '../utils/registryFilters';
 import { useAuthStore } from '../store/authStore';
+import Dialog from '../components/Dialog';
 
 const Assets = () => {
     const { assets, isLoading, error, fetchAssets, addAsset, updateAsset } = useAssetStore();
@@ -18,6 +19,11 @@ const Assets = () => {
     const [statusError, setStatusError] = useState('');
     const filteredAssets = useMemo(() => filterAssets(assets, query, statusFilter), [assets, query, statusFilter]);
     const [showModal, setShowModal] = useState(false);
+    const formId = useId();
+    const fieldIds = {
+        name: formId + '-name', serialNumber: formId + '-serial',
+        category: formId + '-category', location: formId + '-location',
+    };
     const [formData, setFormData] = useState({
         name: '',
         serialNumber: '',
@@ -232,22 +238,20 @@ const Assets = () => {
             )}
             {/* Add Modal */}
             {showModal && (
-                <div className="fixed inset-0 bg-gray-900/50 flex items-center justify-center z-50">
-                    <div className="bg-white rounded-xl shadow-xl max-w-md w-full p-6">
-                        <h3 className="text-lg font-bold text-gray-900 mb-4">Register New Asset</h3>
+                <Dialog title="Register New Asset" onClose={() => setShowModal(false)}>
                         <form onSubmit={handleSubmit} className="space-y-4">
                             {submitError && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">{submitError}</p>}
                             <div>
-                                <label className="block text-sm font-medium text-gray-700">Name</label>
-                                <input required type="text" value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm border p-2" />
+                                <label htmlFor={fieldIds.name} className="block text-sm font-medium text-gray-700">Name</label>
+                                <input id={fieldIds.name} required type="text" value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm border p-2" />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700">Serial Number</label>
-                                <input required type="text" value={formData.serialNumber} onChange={e => setFormData({ ...formData, serialNumber: e.target.value })} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm border p-2" />
+                                <label htmlFor={fieldIds.serialNumber} className="block text-sm font-medium text-gray-700">Serial Number</label>
+                                <input id={fieldIds.serialNumber} required type="text" value={formData.serialNumber} onChange={e => setFormData({ ...formData, serialNumber: e.target.value })} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm border p-2" />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700">Category</label>
-                                <select value={formData.category} onChange={e => setFormData({ ...formData, category: e.target.value })} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm border p-2">
+                                <label htmlFor={fieldIds.category} className="block text-sm font-medium text-gray-700">Category</label>
+                                <select id={fieldIds.category} value={formData.category} onChange={e => setFormData({ ...formData, category: e.target.value })} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm border p-2">
                                     <option value="machinery">Machinery</option>
                                     <option value="vehicle">Vehicle</option>
                                     <option value="equipment">Equipment</option>
@@ -255,16 +259,15 @@ const Assets = () => {
                                 </select>
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700">Location</label>
-                                <input required type="text" value={formData.location} onChange={e => setFormData({ ...formData, location: e.target.value })} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm border p-2" />
+                                <label htmlFor={fieldIds.location} className="block text-sm font-medium text-gray-700">Location</label>
+                                <input id={fieldIds.location} required type="text" value={formData.location} onChange={e => setFormData({ ...formData, location: e.target.value })} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm border p-2" />
                             </div>
                             <div className="mt-6 flex justify-end gap-3">
                                 <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">Cancel</button>
                                 <button type="submit" disabled={isLoading} className="px-4 py-2 bg-primary-600 text-white rounded-md text-sm font-medium hover:bg-primary-700 disabled:opacity-50">{isLoading ? 'Saving…' : 'Save Asset'}</button>
                             </div>
                         </form>
-                    </div>
-                </div>
+                </Dialog>
             )}
         </div>
     );
