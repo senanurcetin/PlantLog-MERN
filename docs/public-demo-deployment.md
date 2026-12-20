@@ -57,3 +57,36 @@ never committed or pasted into chat or issues.
 - Atlas M0 has a 512 MB storage cap and shared resources.
 - No backups beyond what Atlas M0 offers; the restore drill in
   [recovery and concurrency](preproduction-recovery-concurrency.md) is local only.
+
+## Backup and restore drill (owner-run)
+
+Atlas M0 has no automated backups, so the owner takes them with
+[`backend/scripts/atlas-backup-drill.cjs`](../backend/scripts/atlas-backup-drill.cjs).
+One run does a real backup and proves it can be restored:
+
+1. Exports every collection and its indexes to
+   `backend/backups/plantlog-<time>.ejson.gz` (git-ignored; holds user e-mail
+   addresses and password hashes, so keep it private).
+2. Reads that file back and loads it into temporary `drill_<random>_*`
+   collections in the same database, because the app's database user may only
+   write to `plantlog`.
+3. Compares document counts, SHA-256 of the documents and index definitions
+   with the originals, writes `plantlog-<time>.drill.json` (counts, hashes and
+   timings only), and drops the temporary collections. Original collections
+   are only read.
+
+Run it from a machine with Node.js 20+:
+
+```bash
+cd backend
+npm ci
+node scripts/atlas-backup-drill.cjs
+```
+
+Paste `MONGO_URI` from the Render dashboard at the hidden prompt. It is not
+echoed, logged or saved, and a failure prints only the phase and error type.
+The integration suite runs the same drill against a disposable MongoDB in CI.
+
+This is a logical backup and same-database restore check. It is not
+point-in-time recovery, a cross-region restore or a key-rotation test, so G05
+stays on HOLD.
