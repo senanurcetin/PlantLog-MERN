@@ -132,7 +132,7 @@ const Assets = () => {
                                         <td className="px-6 py-4 whitespace-nowrap">
                                             <div className="flex items-center">
                                                 <div className="h-10 w-10 flex-shrink-0 bg-gray-100 rounded-lg flex items-center justify-center border border-gray-200">
-                                                    <span className="text-gray-500 font-bold uppercase">{asset.name.substring(0, 2)}</span>
+                                                    <span aria-hidden="true" className="text-gray-700 font-bold uppercase">{asset.name.substring(0, 2)}</span>
                                                 </div>
                                                 <div className="ml-4">
                                                     <div className="text-sm font-medium text-gray-900">{asset.name}</div>
