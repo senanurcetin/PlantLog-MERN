@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useLogStore } from '../store/logStore';
 import { useAssetStore } from '../store/assetStore';
 import { Plus, Search, FileText } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
 import { filterLogs, logsToCsv } from '../utils/registryFilters';
+import Dialog from '../components/Dialog';
 
 const Logs = () => {
     const { logs, isLoading, error, fetchLogs, addLog, updateLogStatus } = useLogStore();
@@ -23,6 +24,11 @@ const Logs = () => {
     );
 
     const [showModal, setShowModal] = useState(false);
+    const formId = useId();
+    const fieldIds = {
+        asset: formId + '-asset', type: formId + '-type',
+        title: formId + '-title', description: formId + '-description',
+    };
     const [formData, setFormData] = useState({
         assetId: '',
         type: 'operation',
@@ -214,14 +220,12 @@ const Logs = () => {
 
             {/* Add Modal */}
             {showModal && (
-                <div className="fixed inset-0 bg-gray-900/50 flex items-center justify-center z-50 p-4">
-                    <div className="bg-white rounded-xl shadow-xl max-w-lg w-full p-6">
-                        <h3 className="text-lg font-bold text-gray-900 mb-4">Create Log Entry</h3>
+                <Dialog title="Create Log Entry" onClose={() => setShowModal(false)} widthClassName="max-w-lg">
                         <form onSubmit={handleSubmit} className="space-y-4">
                             {submitError && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">{submitError}</p>}
                             <div>
-                                <label className="block text-sm font-medium text-gray-700">Asset</label>
-                                <select required value={formData.assetId} onChange={e => setFormData({ ...formData, assetId: e.target.value })} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm border p-2">
+                                <label htmlFor={fieldIds.asset} className="block text-sm font-medium text-gray-700">Asset</label>
+                                <select id={fieldIds.asset} required value={formData.assetId} onChange={e => setFormData({ ...formData, assetId: e.target.value })} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm border p-2">
                                     <option value="" disabled>Select an Asset</option>
                                     {availableAssets.map(a => (
                                         <option key={a._id} value={a._id}>{a.name} ({a.serialNumber})</option>
@@ -233,8 +237,8 @@ const Logs = () => {
                                     No active equipment is available for new entries. Existing maintenance history remains accessible.
                                 </p>}
                             <div>
-                                <label className="block text-sm font-medium text-gray-700">Log Type</label>
-                                <select value={formData.type} onChange={e => setFormData({ ...formData, type: e.target.value })} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm border p-2">
+                                <label htmlFor={fieldIds.type} className="block text-sm font-medium text-gray-700">Log Type</label>
+                                <select id={fieldIds.type} value={formData.type} onChange={e => setFormData({ ...formData, type: e.target.value })} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm border p-2">
                                     <option value="operation">Operation</option>
                                     <option value="maintenance">Maintenance</option>
                                     <option value="incident">Incident</option>
@@ -242,20 +246,19 @@ const Logs = () => {
                                 </select>
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700">Title</label>
-                                <input required type="text" value={formData.title} onChange={e => setFormData({ ...formData, title: e.target.value })} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm border p-2" />
+                                <label htmlFor={fieldIds.title} className="block text-sm font-medium text-gray-700">Title</label>
+                                <input id={fieldIds.title} required type="text" value={formData.title} onChange={e => setFormData({ ...formData, title: e.target.value })} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm border p-2" />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700">Description</label>
-                                <textarea required rows={4} value={formData.description} onChange={e => setFormData({ ...formData, description: e.target.value })} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm border p-2" />
+                                <label htmlFor={fieldIds.description} className="block text-sm font-medium text-gray-700">Description</label>
+                                <textarea id={fieldIds.description} required rows={4} value={formData.description} onChange={e => setFormData({ ...formData, description: e.target.value })} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm border p-2" />
                             </div>
                             <div className="mt-6 flex justify-end gap-3">
                                 <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">Cancel</button>
                                 <button type="submit" disabled={!formData.assetId || isLoading} className="px-4 py-2 bg-primary-600 text-white rounded-md text-sm font-medium hover:bg-primary-700 disabled:opacity-50">{isLoading ? 'Saving…' : 'Save Log Entry'}</button>
                             </div>
                         </form>
-                    </div>
-                </div>
+                </Dialog>
             )}
         </div>
     );

@@ -48,8 +48,9 @@ const Layout = () => {
 
     return (
         <div className="nexus-shell min-h-screen lg:flex">
+            <a href="#main-content" className="nexus-skip-link">Skip to main content</a>
             <aside className="nexus-sidebar hidden w-72 shrink-0 text-white lg:flex lg:flex-col">
-                <Link to="/dashboard" aria-label="NEXUS PlantLog home"
+                <Link to="/dashboard"
                     className="border-b border-white/10 px-6 py-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00E0FF]">
                     <NexusBrand />
                 </Link>
@@ -94,7 +95,7 @@ const Layout = () => {
                     <div className="flex min-h-20 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
                         <div className="min-w-0">
                             <div className="lg:hidden">
-                                <Link to="/dashboard" aria-label="NEXUS PlantLog home">
+                                <Link to="/dashboard">
                                     <NexusBrand compact />
                                 </Link>
                             </div>
@@ -120,7 +121,10 @@ const Layout = () => {
                                 const Icon = item.icon;
                                 const selected = location.pathname === item.path;
                                 return (
-                                    <Link key={item.name} to={item.path} aria-label={item.name}
+                                    // The visible short label must be part of the accessible
+                                    // name (WCAG 2.5.3) so voice control can say what it sees.
+                                    <Link key={item.name} to={item.path}
+                                        aria-label={item.name.includes(item.shortName) ? item.name : item.shortName + ': ' + item.name}
                                         aria-current={selected ? 'page' : undefined}
                                         className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold
                                             focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00E0FF]
@@ -133,7 +137,7 @@ const Layout = () => {
                         </div>
                     </nav>
                 </header>
-                <main className="nexus-content min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
+                <main id="main-content" tabIndex={-1} className="nexus-content min-w-0 flex-1 p-4 sm:p-6 lg:p-8 focus:outline-none">
                     <Outlet />
                 </main>
             </div>
