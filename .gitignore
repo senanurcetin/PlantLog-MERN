@@ -23,3 +23,6 @@ mongodb_data/
 frontend/test-artifacts/
 inspect.json
 logs.txt
+
+# Owner-run database backups (hold real user data; never commit)
+backend/backups/
