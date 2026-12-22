@@ -2,6 +2,8 @@
 
 PlantLog is a React/TypeScript and Express/MongoDB equipment register and maintenance log, published as a read-only guest demo built on fictional data.
 
+**[Case study](https://senanur-cetin.vercel.app/projects/plantlog-mern)** by [Senanur Çetin](https://senanur-cetin.vercel.app/).
+
 ![Official NEXUS identity](frontend/src/assets/nexus-midnight.svg)
 
 ## Highlights
