@@ -9,7 +9,7 @@ const TemporalBoundaryLab = ({ assets }: { assets: DemoInsightAsset[] }) => {
     const diagnostics = current.observed.issueCodes;
 
     return (
-        <section className="nexus-card min-w-0 max-w-full p-5 sm:p-6"
+        <section className="nexusena-card min-w-0 max-w-full p-5 sm:p-6"
             aria-labelledby="temporal-boundary-heading">
             <h2 id="temporal-boundary-heading" className="text-lg font-bold text-slate-900">
                 UTC boundary &amp; chronology laboratory

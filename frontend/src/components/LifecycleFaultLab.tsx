@@ -17,7 +17,7 @@ const LifecycleFaultLab = ({ assets, logs, snapshot }: {
             : 'The supplied fictional status-event timeline has one or more contradictions.';
 
     return (
-        <section className="nexus-card min-w-0 max-w-full p-5 sm:p-6"
+        <section className="nexusena-card min-w-0 max-w-full p-5 sm:p-6"
             aria-labelledby="lifecycle-fault-heading">
             <h2 id="lifecycle-fault-heading" className="text-lg font-bold text-slate-900">
                 Lifecycle evidence fault-injection lab

@@ -1,4 +1,4 @@
-# Current synthetic NEXUS screenshot gallery
+# Current synthetic NEXUSENA screenshot gallery
 
 **Gallery generation is versioned and repeatable.**
 
@@ -8,13 +8,13 @@ The gallery contains only fictional equipment and maintenance records (8 fiction
 
 ## Desktop (1440 × 900 viewport)
 
-![Guest overview](nexus-demo-overview.png)
+![Guest overview](nexusena-demo-overview.png)
 
-[Equipment register](nexus-demo-assets.png) · [Maintenance log](nexus-demo-logs.png) · [Demo insights](nexus-demo-insights.png) · [UTC boundary lab](nexus-lab-utc.png) · [Evidence matrix](nexus-lab-evidence-matrix.png) · [Review workbench](nexus-lab-review-workbench.png) · [Scenario in progress](nexus-scenario-lab-desktop.png)
+[Equipment register](nexusena-demo-assets.png) · [Maintenance log](nexusena-demo-logs.png) · [Demo insights](nexusena-demo-insights.png) · [UTC boundary lab](nexusena-lab-utc.png) · [Evidence matrix](nexusena-lab-evidence-matrix.png) · [Review workbench](nexusena-lab-review-workbench.png) · [Scenario in progress](nexusena-scenario-lab-desktop.png)
 
 ## Mobile (390 × 844 viewport)
 
-[Guest overview](nexus-demo-mobile.png) · [Insights](nexus-demo-insights-mobile.png) · [Scenario in progress](nexus-scenario-lab-mobile.png)
+[Guest overview](nexusena-demo-mobile.png) · [Insights](nexusena-demo-insights-mobile.png) · [Scenario in progress](nexusena-scenario-lab-mobile.png)
 
 ## Reproduce and verify
 

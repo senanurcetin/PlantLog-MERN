@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import api from '../services/api';
 import { useAuthStore } from '../store/authStore';
 import { LayoutDashboard, Database, ClipboardList, BarChart3, LogOut, User as UserIcon } from 'lucide-react';
-import NexusBrand from './NexusBrand';
+import NexusenaBrand from './NexusenaBrand';
 
 const navItems = [
     { name: 'Dashboard', shortName: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
@@ -47,12 +47,12 @@ const Layout = () => {
     const currentPage = navItems.find((item) => item.path === location.pathname)?.name || 'Dashboard';
 
     return (
-        <div className="nexus-shell min-h-screen lg:flex">
-            <a href="#main-content" className="nexus-skip-link">Skip to main content</a>
-            <aside className="nexus-sidebar hidden w-72 shrink-0 text-white lg:flex lg:flex-col">
+        <div className="nexusena-shell min-h-screen lg:flex">
+            <a href="#main-content" className="nexusena-skip-link">Skip to main content</a>
+            <aside className="nexusena-sidebar hidden w-72 shrink-0 text-white lg:flex lg:flex-col">
                 <Link to="/dashboard"
                     className="border-b border-white/10 px-6 py-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00E0FF]">
-                    <NexusBrand />
+                    <NexusenaBrand />
                 </Link>
                 <p className="px-7 pt-7 pb-2 text-[10px] font-bold uppercase tracking-[.24em] text-[#8F9BFF]">
                     Workspace navigation
@@ -63,9 +63,9 @@ const Layout = () => {
                         const selected = location.pathname === item.path;
                         return (
                             <Link key={item.name} to={item.path} aria-current={selected ? 'page' : undefined}
-                                className={`nexus-sidebar-link flex items-center rounded-xl px-4 py-3 text-sm font-semibold
+                                className={`nexusena-sidebar-link flex items-center rounded-xl px-4 py-3 text-sm font-semibold
                                     focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00E0FF]
-                                    ${selected ? 'nexus-sidebar-selected' : 'text-slate-300 hover:text-white'}`}>
+                                    ${selected ? 'nexusena-sidebar-selected' : 'text-slate-300 hover:text-white'}`}>
                                 <Icon className="mr-3 h-5 w-5 shrink-0" aria-hidden="true" />
                                 {item.name}
                             </Link>
@@ -85,22 +85,22 @@ const Layout = () => {
                         <LogOut className="mr-3 h-4 w-4" aria-hidden="true" /> {isSigningOut ? 'Signing out...' : 'Sign out'}
                     </button>
                     <p className="mt-5 text-[10px] uppercase tracking-widest text-slate-400">
-                        NEXUS / PlantLog demonstrator
+                        NEXUSENA / PlantLog demonstrator
                     </p>
                 </div>
             </aside>
 
             <div className="flex min-h-screen min-w-0 flex-1 flex-col">
-                <header className="nexus-topbar relative z-10">
+                <header className="nexusena-topbar relative z-10">
                     <div className="flex min-h-20 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
                         <div className="min-w-0">
                             <div className="lg:hidden">
                                 <Link to="/dashboard">
-                                    <NexusBrand compact />
+                                    <NexusenaBrand compact />
                                 </Link>
                             </div>
                             <p className="hidden text-[10px] font-bold uppercase tracking-[.2em] text-[#4EA8FF] lg:block">
-                                NEXUS / Industrial operations
+                                NEXUSENA / Industrial operations
                             </p>
                             <h1 className="hidden truncate text-xl font-bold tracking-tight text-white lg:block">
                                 {currentPage}
@@ -137,7 +137,7 @@ const Layout = () => {
                         </div>
                     </nav>
                 </header>
-                <main id="main-content" tabIndex={-1} className="nexus-content min-w-0 flex-1 p-4 sm:p-6 lg:p-8 focus:outline-none">
+                <main id="main-content" tabIndex={-1} className="nexusena-content min-w-0 flex-1 p-4 sm:p-6 lg:p-8 focus:outline-none">
                     <Outlet />
                 </main>
             </div>

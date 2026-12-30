@@ -20,7 +20,7 @@ does not mean the industrial application was released to production.**
 | Supply of test evidence | TypeScript, unit/integration/Chromium tests, bundle limits and archived deterministic fixture JSON | Security certification, load testing, multi-region availability |
 | API health & lifecycle | Separate liveness/readiness checks, MongoDB ready-state gating and graceful SIGTERM/SIGINT draining | Dependency deep ping, HA failover or an orchestrated production rollout |
 | Network exposure | Docker host port binding restricted to 127.0.0.1 and API loopback-by-default | Safe Internet exposure or hardened reverse proxy ingress |
-| Public NEXUS demo | Vercel static guest-mode UI and browser-tested synthetic datasets | A live production backend, industrial sensors or customer service |
+| Public NEXUSENA demo | Vercel static guest-mode UI and browser-tested synthetic datasets | A live production backend, industrial sensors or customer service |
 
 ### Database identity controls in the engineering demo
 

@@ -17,7 +17,7 @@ export default {
                     900: '#0B0F19',
                     950: '#060A13',
                 },
-                nexus: {
+                nexusena: {
                     midnight: '#0B0F19',
                     navy: '#061524',
                     cyan: '#00E0FF',

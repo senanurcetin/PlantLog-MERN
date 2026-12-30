@@ -48,8 +48,8 @@
     },
     {
       "project": "frontend",
-      "lockfileSha256": "35becf36926a0d206f14fe67d25225317dd478a1c783ca38e03ea399803263b2",
-      "totalLockedPackages": 333,
+      "lockfileSha256": "44cf89c28ddeff16c0dc35b300293e332f6931bb67d3dbe77c668a4242003e2a",
+      "totalLockedPackages": 332,
       "registry": "https://registry.npmjs.org/",
       "verifiedSha512": true,
       "runtimeAudit": {
@@ -67,7 +67,7 @@
         "vulnerabilityCounts": {
           "info": 0,
           "low": 0,
-          "moderate": 12,
+          "moderate": 8,
           "high": 0,
           "critical": 2
         },
@@ -79,12 +79,8 @@
           "@typescript-eslint/typescript-estree",
           "@typescript-eslint/utils",
           "cross-spawn",
-          "eslint",
-          "file-entry-cache",
-          "flat-cache",
-          "glob",
           "minimatch",
-          "rimraf",
+          "postcss-selector-parser",
           "semver",
           "vite"
         ]
@@ -92,7 +88,7 @@
       "runtimeSbom": {
         "format": "CycloneDX",
         "specification": "1.5",
-        "components": 35
+        "components": 34
       }
     }
   ],

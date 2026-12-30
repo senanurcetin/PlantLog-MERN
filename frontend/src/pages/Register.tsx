@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Factory, LockKeyhole, UserPlus } from 'lucide-react';
 import api from '../services/api';
 import { useAuthStore } from '../store/authStore';
-import NexusBrand from '../components/NexusBrand';
+import NexusenaBrand from '../components/NexusenaBrand';
 
 const Register = () => {
     const navigate = useNavigate();
@@ -55,14 +55,14 @@ const Register = () => {
     };
 
     return (
-        <div className="nexus-auth flex items-center justify-center p-4 sm:p-8">
-            <div className="nexus-auth-card w-full max-w-lg overflow-hidden rounded-2xl">
-                <header className="nexus-auth-heading text-white p-7 sm:p-9">
-                    <div className="mb-6"><NexusBrand /></div>
+        <div className="nexusena-auth flex items-center justify-center p-4 sm:p-8">
+            <div className="nexusena-auth-card w-full max-w-lg overflow-hidden rounded-2xl">
+                <header className="nexusena-auth-heading text-white p-7 sm:p-9">
+                    <div className="mb-6"><NexusenaBrand /></div>
                     <div className="flex gap-3 items-center">
                         <div className="rounded-xl border border-white/20 bg-white/10 p-3"><Factory size={26} aria-hidden="true" /></div>
                         <div>
-                            <p className="text-xs font-bold uppercase tracking-widest text-blue-100">NEXUS / PlantLog operator onboarding</p>
+                            <p className="text-xs font-bold uppercase tracking-widest text-blue-100">NEXUSENA / PlantLog operator onboarding</p>
                             <h1 className="text-2xl font-bold mt-1">Create an operator account</h1>
                         </div>
                     </div>

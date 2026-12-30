@@ -1,10 +1,10 @@
-# PlantLog — NEXUS Industrial Asset & Maintenance Demonstrator
+# PlantLog — NEXUSENA Industrial Asset & Maintenance Demonstrator
 
 PlantLog is a React/TypeScript and Express/MongoDB equipment register and maintenance log, published as a read-only guest demo built on fictional data.
 
 **[Case study](https://senanur-cetin.vercel.app/projects/plantlog-mern)** by [Senanur Çetin](https://senanur-cetin.vercel.app/).
 
-![Official NEXUS identity](frontend/src/assets/nexus-midnight.svg)
+![Official NEXUSENA identity](frontend/src/assets/nexusena-midnight.svg)
 
 ## Highlights
 
@@ -16,12 +16,12 @@ PlantLog is a React/TypeScript and Express/MongoDB equipment register and mainte
 
 ## Demo
 
-[**Open live NEXUS demo**](https://plantlog-nexus-demo.vercel.app/demo) · [Documentation index](docs/README.md) · [Test and release verification](docs/release-verification.md) · [Security policy](SECURITY.md)
+[**Open live NEXUSENA demo**](https://plantlog-nexus-demo.vercel.app/demo) · [Documentation index](docs/README.md) · [Test and release verification](docs/release-verification.md) · [Security policy](SECURITY.md)
 
-![NEXUS overview, 1440 px browser capture](docs/screenshots/nexus-demo-overview.png)
+![NEXUSENA overview, 1440 px browser capture](docs/screenshots/nexusena-demo-overview.png)
 
 All **11 screenshots** are regenerated in isolated Chromium from the guest-only build ([gallery and SHA-256 manifest](docs/screenshots/README.md)):
-[Equipment register](docs/screenshots/nexus-demo-assets.png) · [Maintenance records](docs/screenshots/nexus-demo-logs.png) · [Insights](docs/screenshots/nexus-demo-insights.png) · [UTC lab](docs/screenshots/nexus-lab-utc.png) · [Evidence matrix](docs/screenshots/nexus-lab-evidence-matrix.png) · [Review workbench](docs/screenshots/nexus-lab-review-workbench.png) · [Scenario desktop](docs/screenshots/nexus-scenario-lab-desktop.png) · [Mobile overview](docs/screenshots/nexus-demo-mobile.png)
+[Equipment register](docs/screenshots/nexusena-demo-assets.png) · [Maintenance records](docs/screenshots/nexusena-demo-logs.png) · [Insights](docs/screenshots/nexusena-demo-insights.png) · [UTC lab](docs/screenshots/nexusena-lab-utc.png) · [Evidence matrix](docs/screenshots/nexusena-lab-evidence-matrix.png) · [Review workbench](docs/screenshots/nexusena-lab-review-workbench.png) · [Scenario desktop](docs/screenshots/nexusena-scenario-lab-desktop.png) · [Mobile overview](docs/screenshots/nexusena-demo-mobile.png)
 
 ## Quick start (guest demo)
 

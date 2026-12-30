@@ -7,7 +7,7 @@ const ControlledComparisons = ({assets,logs,snapshot}:{
     assets:DemoInsightAsset[];logs:DemoInsightLog[];snapshot:string;
 }) => {
     const cases=compareDemoCases(assets,logs,snapshot);
-    return <section className="nexus-card min-w-0 max-w-full overflow-hidden p-5 sm:p-6"
+    return <section className="nexusena-card min-w-0 max-w-full overflow-hidden p-5 sm:p-6"
         aria-labelledby="comparison-heading">
         <h2 id="comparison-heading" className="text-lg font-bold text-slate-900">
             Controlled fictional case comparisons

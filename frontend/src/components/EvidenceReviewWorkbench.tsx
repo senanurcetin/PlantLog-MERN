@@ -33,7 +33,7 @@ const EvidenceReviewWorkbench = ({ assets, logs, snapshot }: {
     const selectedCategory = current.categories.find(item => item.id === selected);
 
     return (
-        <section className="nexus-card min-w-0 max-w-full overflow-hidden p-5 sm:p-6"
+        <section className="nexusena-card min-w-0 max-w-full overflow-hidden p-5 sm:p-6"
             aria-labelledby="evidence-workbench-heading">
             <h2 id="evidence-workbench-heading" className="text-lg font-bold text-slate-900">
                 Synthetic evidence review workbench

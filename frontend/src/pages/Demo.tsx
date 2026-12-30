@@ -5,7 +5,7 @@ import {
     Factory, Gauge, HardHat, Search, ShieldCheck, Wrench, X, BarChart3, FlaskConical,
 } from 'lucide-react';
 import fixture from '../demo/fixture.json';
-import NexusBrand from '../components/NexusBrand';
+import NexusenaBrand from '../components/NexusenaBrand';
 import DemoInsights from '../components/DemoInsights';
 import ScenarioLab from '../components/ScenarioLab';
 import { emptyScenario, advanceScenario, scenarioToLog } from '../demo/scenario';
@@ -125,8 +125,8 @@ const Demo = () => {
     );
 
     return (
-        <div className="nexus-demo min-h-screen text-slate-900">
-            <a href="#main-demo-content" className="nexus-skip-link">
+        <div className="nexusena-demo min-h-screen text-slate-900">
+            <a href="#main-demo-content" className="nexusena-skip-link">
                 Skip to demonstration content
             </a>
             <div className="bg-[#0B0F19] text-slate-100 border-b border-[#6E55C6]/30">
@@ -138,8 +138,8 @@ const Demo = () => {
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <header className="flex flex-wrap items-center justify-between gap-4 py-6">
-                    <div className="nexus-auth-heading inline-flex items-center rounded-2xl px-4 py-2.5">
-                        <NexusBrand />
+                    <div className="nexusena-auth-heading inline-flex items-center rounded-2xl px-4 py-2.5">
+                        <NexusenaBrand />
                         <span className="ml-3 hidden rounded-md border border-[#8F9BFF]/40 px-2 py-1 text-xs font-bold tracking-wide text-[#8F9BFF] sm:inline">DEMO</span>
                     </div>
                     {publicDemoOnly
@@ -167,7 +167,7 @@ const Demo = () => {
                 </nav>
 
                 <main id="main-demo-content" tabIndex={-1} className="space-y-6 pb-16">
-                    <section className="rounded-2xl nexus-hero text-white p-6 sm:p-9 shadow-xl relative overflow-hidden">
+                    <section className="rounded-2xl nexusena-hero text-white p-6 sm:p-9 shadow-xl relative overflow-hidden">
                         <div className="relative z-10 max-w-3xl">
                             <p className="text-xs font-bold uppercase tracking-[.2em] text-blue-200">Operations intelligence / sample facility</p>
                             <h1 className="mt-3 text-2xl sm:text-4xl font-extrabold tracking-tight">{view === 'overview' ? 'Know what needs attention.' : view === 'assets' ? 'Equipment register.' : view === 'logs' ? 'Shift and maintenance records.' : view === 'insights'

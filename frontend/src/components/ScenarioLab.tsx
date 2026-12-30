@@ -30,11 +30,11 @@ const ScenarioLab = ({assets,scenario,onAction,onInspect}:Props) => {
     const preview=buildDemoInsights(fixture.assets,simulated?[simulated,...fixture.logs]:fixture.logs,fixture.context.snapshot);
     return (
         <div className="space-y-5" aria-label="Temporary maintenance scenario laboratory">
-            <section className="nexus-card overflow-hidden">
-                <div className="nexus-hero rounded-none border-0 p-6 sm:p-8 text-white">
+            <section className="nexusena-card overflow-hidden">
+                <div className="nexusena-hero rounded-none border-0 p-6 sm:p-8 text-white">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#8F9BFF]">
-                            <FlaskConical size={18} aria-hidden="true"/> NEXUS Simulation Lab
+                            <FlaskConical size={18} aria-hidden="true"/> NEXUSENA Simulation Lab
                         </span>
                         <span className="rounded-full border border-[#8F9BFF]/50 bg-white/10 px-3 py-1 text-xs font-semibold text-white">
                             Memory only · Not a production record
@@ -80,14 +80,14 @@ const ScenarioLab = ({assets,scenario,onAction,onInspect}:Props) => {
                         <div className="mt-6 flex flex-wrap gap-3">
                             {scenario.phase==='idle'
                                 ? <button type="button" onClick={()=>onAction('report',selected)}
-                                    disabled={!selected} className="nexus-action inline-flex items-center gap-2 rounded-xl px-5 py-3
+                                    disabled={!selected} className="nexusena-action inline-flex items-center gap-2 rounded-xl px-5 py-3
                                         text-sm font-bold disabled:opacity-50">
                                     Report fictional incident <ArrowRight size={17} aria-hidden="true"/>
                                 </button>
                                 : stage<3
                                     ? <button type="button"
                                         onClick={()=>onAction(steps[stage+1].action,currentAssetId)}
-                                        className="nexus-action inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold">
+                                        className="nexusena-action inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold">
                                         {steps[stage+1].title} case <ArrowRight size={17} aria-hidden="true"/>
                                     </button>
                                     : <span className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-800">
@@ -128,7 +128,7 @@ const ScenarioLab = ({assets,scenario,onAction,onInspect}:Props) => {
                 </div>
             </section>
 
-            <section className="nexus-card p-5 sm:p-7" aria-labelledby="scenario-comparison">
+            <section className="nexusena-card p-5 sm:p-7" aria-labelledby="scenario-comparison">
                 <h2 id="scenario-comparison" className="text-lg font-bold text-slate-900">See the effect on recorded workload</h2>
                 <p className="mt-1 text-sm text-slate-600">
                     Baseline and temporary scenario use the same fictional snapshot date.

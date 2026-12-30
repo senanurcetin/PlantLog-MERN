@@ -21,11 +21,11 @@ test('public demo bundle stays within reproducible gzip size budgets',()=>{
     }
     console.log('PUBLIC_DEMO_BUNDLE_BUDGET '+JSON.stringify(summary));
 });
-test('guest-only HTML includes current NEXUS app but not remote runtime scripts',()=>{
+test('guest-only HTML includes current NEXUSENA app but not remote runtime scripts',()=>{
     const index=readFileSync(path.join(root,'index.html'),'utf8');
-    assert.match(index,/<title>NEXUS \/ PlantLog/);
+    assert.match(index,/<title>NEXUSENA \/ PlantLog/);
     assert.doesNotMatch(index,/<script[^>]+src="https?:\/\//i);
-    assert.equal(statSync(path.join(root,'nexus-mark.svg')).isFile(),true);
+    assert.equal(statSync(path.join(root,'nexusena-mark.svg')).isFile(),true);
 });
 
 
@@ -51,7 +51,9 @@ test('six scientific labs are separate production chunks, not embedded in initia
     // with React Router 6. React Router 7 (needed for its security fixes)
     // adds ~7 KiB to the entry (95,588 -> 102,703 bytes measured), so the
     // budget moves by that much; a monolithic build would now be ~111 KiB.
-    assert.ok(initialGzip <= 101 * 1024,
+    // axios 1.22 (needed for its security fixes) adds ~3 KiB more, so the
+    // budget is 102 KiB and a monolithic build would be ~114 KiB.
+    assert.ok(initialGzip <= 102 * 1024,
         'Initial guest entry unexpectedly contains heavy laboratory code: ' + initialGzip);
     const html = readFileSync(path.join(root, 'index.html'), 'utf8');
     for (const name of names) {

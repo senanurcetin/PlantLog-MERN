@@ -89,9 +89,9 @@ test('operator onboarding, asset, incident, lifecycle and analytics in Chromium 
                 'Page scripts must not be able to read the session JWT');
             assert.equal(await page.evaluate(() => window.localStorage.getItem('auth-storage')), null);
 
-            const applicationLogo = page.getByRole('img', { name: 'NEXUS' }).first();
+            const applicationLogo = page.getByRole('img', { name: 'NEXUSENA' }).first();
             assert.equal(await applicationLogo.evaluate(img => img.complete && img.naturalWidth > 0), true,
-                'Official NEXUS identity must load on authenticated screens');
+                'Official NEXUSENA identity must load on authenticated screens');
 
             // A real phone viewport should show navigation without the desktop sidebar.
             await page.setViewportSize({ width: 390, height: 844 });

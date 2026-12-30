@@ -54,7 +54,7 @@ jobs:
       - name: Verify runner-provided Chrome
         run: google-chrome --version
 
-      - name: Capture and validate eleven current NEXUS views
+      - name: Capture and validate eleven current NEXUSENA views
         run: node scripts/capture-doc-screenshots.cjs
 
       - name: Commit updated PNG files and machine-readable manifest
@@ -67,20 +67,20 @@ jobs:
           # Replace the stale repository-root image gallery instead of
           # retaining two competing historical screenshot collections.
           git rm -f --ignore-unmatch -- \
-            docs/nexus-demo-overview.png \
-            docs/nexus-demo-assets.png \
-            docs/nexus-demo-logs.png \
-            docs/nexus-demo-insights.png \
-            docs/nexus-demo-insights-mobile.png \
-            docs/nexus-scenario-lab-desktop.png \
-            docs/nexus-scenario-lab-mobile.png \
-            docs/nexus-demo-mobile.png \
+            docs/nexusena-demo-overview.png \
+            docs/nexusena-demo-assets.png \
+            docs/nexusena-demo-logs.png \
+            docs/nexusena-demo-insights.png \
+            docs/nexusena-demo-insights-mobile.png \
+            docs/nexusena-scenario-lab-desktop.png \
+            docs/nexusena-scenario-lab-mobile.png \
+            docs/nexusena-demo-mobile.png \
             docs/screenshots-manifest.json
           git add -A docs/screenshots
           if git diff --cached --quiet; then
             echo "No screenshot changes"
           else
-            git commit -m "docs(visual): refresh eleven synthetic NEXUS screenshots and SHA-256 manifest"
+            git commit -m "docs(visual): refresh eleven synthetic NEXUSENA screenshots and SHA-256 manifest"
             git push origin "HEAD:$GITHUB_REF_NAME"
           fi
 

@@ -1,6 +1,6 @@
 # PlantLog documentation
 
-The public NEXUS demo uses fictional data. The local backend documents authenticated API and MongoDB behavior separately. Use the verification links below to find the applicable test scope and release evidence.
+The public NEXUSENA demo uses fictional data. The local backend documents authenticated API and MongoDB behavior separately. Use the verification links below to find the applicable test scope and release evidence.
 
 ## Start here
 
@@ -11,7 +11,7 @@ The public NEXUS demo uses fictional data. The local backend documents authentic
 | [Release verification](release-verification.md) | Pinned CI, live deployment and browser evidence with limitations |
 | [Demo guide](demo-guide.md) | Fictional flows, science panels and user interactions |
 | [Browser testing](browser-testing.md) | Browser/axe test commands, evidence boundaries |
-| [NEXUS visual identity](nexus-brand.md) | Approved original SVG files and palette |
+| [NEXUSENA visual identity](nexusena-brand.md) | Approved original SVG files and palette |
 
 ## Scientific protocols
 
