@@ -2,7 +2,7 @@
 
 **Published guest-demo baseline:** GitHub `main` commit `6b915dae4ed7e9dcaa9188f4ffee6c065ed5135f`, merged from [PR #57](https://github.com/senanurcetin/PlantLog-MERN/pull/57).
 
-**Deployment:** [plantlog-nexus-demo.vercel.app/demo](https://plantlog-nexus-demo.vercel.app/demo). Vercel reported production target READY with the above source SHA. The project production environment contains the `VITE_PUBLIC_DEMO_ONLY` build flag. Hosted visitors receive only read-only fictional data.
+**Deployment:** [plantlog-nexusena-demo.vercel.app/demo](https://plantlog-nexusena-demo.vercel.app/demo) (at the time of this check: plantlog-nexus-demo.vercel.app, which still works). Vercel reported production target READY with the above source SHA. The project production environment contains the `VITE_PUBLIC_DEMO_ONLY` build flag. Hosted visitors receive only read-only fictional data.
 
 ## Repeatable GitHub CI evidence
 

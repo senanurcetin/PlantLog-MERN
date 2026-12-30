@@ -16,7 +16,7 @@ PlantLog is a React/TypeScript and Express/MongoDB equipment register and mainte
 
 ## Demo
 
-[**Open live NEXUSENA demo**](https://plantlog-nexus-demo.vercel.app/demo) · [Documentation index](docs/README.md) · [Test and release verification](docs/release-verification.md) · [Security policy](SECURITY.md)
+[**Open live NEXUSENA demo**](https://plantlog-nexusena-demo.vercel.app/demo) · [Documentation index](docs/README.md) · [Test and release verification](docs/release-verification.md) · [Security policy](SECURITY.md)
 
 ![NEXUSENA overview, 1440 px browser capture](docs/screenshots/nexusena-demo-overview.png)
 
