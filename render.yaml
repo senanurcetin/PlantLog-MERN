@@ -3,7 +3,7 @@
 # dashboard; it is never committed. See docs/public-demo-deployment.md.
 services:
   - type: web
-    name: plantlog-nexusena
+    name: plantlog-nexus
     runtime: docker
     plan: free
     dockerfilePath: ./deploy/render/Dockerfile
