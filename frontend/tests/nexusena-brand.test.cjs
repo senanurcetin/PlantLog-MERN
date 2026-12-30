@@ -7,13 +7,13 @@ const { createHash } = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const contents = (file) => readFileSync(path.join(root, file), 'utf8');
 const officialSources = [
-    ['src/assets/nexus-logo.svg', '143788fc114348b03bcef5285c134d63135bd7dbd908380e973596f743c9f45b'],
-    ['src/assets/nexus-mark.svg', '62b6f2a3b306b4c969098f92dfb578ef7ca20373b202872782c70ec8e1dd1dbe'],
-    ['src/assets/nexus-midnight.svg', 'c31c9df29384ea3d75587a757a7b28386e66e41c1b52ce072887df1cbf00d6bd'],
-    ['public/nexus-mark.svg', '62b6f2a3b306b4c969098f92dfb578ef7ca20373b202872782c70ec8e1dd1dbe'],
+    ['src/assets/nexusena-logo.svg', '8dc9b07958e30bae37672d9e3de22f82b018182e69b0823628e6e6f3fd26c8d8'],
+    ['src/assets/nexusena-mark.svg', 'dee79f9dc80fc41333eba8066dab07dfae54cc97c289e3b48bda812647b6ce77'],
+    ['src/assets/nexusena-midnight.svg', 'a9484455fdb854977bd62c84a583573f61e5a9875ebc864c95aafe3f662d0317'],
+    ['public/nexusena-mark.svg', 'dee79f9dc80fc41333eba8066dab07dfae54cc97c289e3b48bda812647b6ce77'],
 ];
 
-test('official NEXUS 2.0 Drive-exported SVG identity is unmodified', () => {
+test('official NEXUSENA 2.0 Drive-exported SVG identity is unmodified', () => {
     for (const [file, hash] of officialSources) {
         // Git on Windows may check out SVG text as CRLF. Compare the
         // canonical LF representation so legitimate line-ending conversion
@@ -24,21 +24,21 @@ test('official NEXUS 2.0 Drive-exported SVG identity is unmodified', () => {
     }
 });
 
-test('NEXUS logo and product name are available in demo and authenticated screens', () => {
-    const brand = contents('src/components/NexusBrand.tsx');
+test('NEXUSENA logo and product name are available in demo and authenticated screens', () => {
+    const brand = contents('src/components/NexusenaBrand.tsx');
     const shell = contents('src/components/Layout.tsx');
     const demo = contents('src/pages/Demo.tsx');
     const login = contents('src/pages/Login.tsx');
     const register = contents('src/pages/Register.tsx');
-    assert.match(brand, /nexus-logo\.svg/);
-    assert.match(brand, /nexus-mark\.svg/);
+    assert.match(brand, /nexusena-logo\.svg/);
+    assert.match(brand, /nexusena-mark\.svg/);
     assert.match(brand, /PlantLog/);
     for (const source of [shell, demo, login, register]) {
-        assert.match(source, /<NexusBrand/);
+        assert.match(source, /<NexusenaBrand/);
     }
     assert.doesNotMatch(shell, /IND E-LOGBOOK/);
-    assert.match(contents('index.html'), /href="\/nexus-mark\.svg"/);
-    assert.match(contents('index.html'), /NEXUS \/ PlantLog/);
+    assert.match(contents('index.html'), /href="\/nexusena-mark\.svg"/);
+    assert.match(contents('index.html'), /NEXUSENA \/ PlantLog/);
 });
 
 test('approved palette is exposed as central design tokens', () => {

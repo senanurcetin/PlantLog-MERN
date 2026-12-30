@@ -75,10 +75,10 @@ test('public portfolio demo works in a browser without API access', { timeout: 9
         await page.keyboard.press('Enter');
         assert.equal(await page.locator('#main-demo-content').evaluate(el =>
             el === document.activeElement), true);
-        const demoLogo = page.getByRole('img', { name: 'NEXUS' }).first();
+        const demoLogo = page.getByRole('img', { name: 'NEXUSENA' }).first();
         await demoLogo.waitFor();
         assert.equal(await demoLogo.evaluate(img => img.complete && img.naturalWidth > 0), true,
-            'Official NEXUS wordmark must load in the public demo');
+            'Official NEXUSENA wordmark must load in the public demo');
 
         await page.getByRole('button', { name: 'Asset registry' }).click();
         const searchAssets = page.getByRole('searchbox', { name: 'Search sample assets' });

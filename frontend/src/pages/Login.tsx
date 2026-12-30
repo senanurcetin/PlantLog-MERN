@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
 import api from '../services/api';
 import { Lock, Mail } from 'lucide-react';
-import NexusBrand from '../components/NexusBrand';
+import NexusenaBrand from '../components/NexusenaBrand';
 
 const Login = () => {
     const [email, setEmail] = useState('');
@@ -31,17 +31,17 @@ const Login = () => {
     };
 
     return (
-        <div className="nexus-auth flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-            <div className="nexus-auth-card max-w-md w-full space-y-8 p-7 sm:p-10 rounded-2xl">
+        <div className="nexusena-auth flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+            <div className="nexusena-auth-card max-w-md w-full space-y-8 p-7 sm:p-10 rounded-2xl">
                 <div>
-                    <div className="nexus-auth-heading mb-7 rounded-xl p-4">
-                        <NexusBrand />
+                    <div className="nexusena-auth-heading mb-7 rounded-xl p-4">
+                        <NexusenaBrand />
                     </div>
                     <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
                         Industrial E-Logbook
                     </h2>
                     <p className="mt-2 text-center text-sm text-gray-600">
-                        NEXUS / PlantLog · Sign in to access the registry
+                        NEXUSENA / PlantLog · Sign in to access the registry
                     </p>
                 </div>
 

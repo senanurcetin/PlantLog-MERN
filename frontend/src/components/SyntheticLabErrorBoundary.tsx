@@ -27,7 +27,7 @@ export class SyntheticLabErrorBoundary extends Component<Props, State> {
         if (!this.state.failed) return this.props.children;
 
         return (
-            <section className="nexus-card rounded-xl border border-amber-300
+            <section className="nexusena-card rounded-xl border border-amber-300
                 bg-amber-50 p-5 text-amber-950"
                 aria-labelledby="synthetic-lab-unavailable-title">
                 <h3 id="synthetic-lab-unavailable-title"

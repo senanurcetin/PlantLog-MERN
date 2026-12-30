@@ -72,7 +72,7 @@ const DemoInsights = ({ assets, logs, snapshot, onOpenHistory }: {
                 </div>
             </div>
 
-            <section className="nexus-card p-5 sm:p-6" aria-labelledby="data-quality-heading">
+            <section className="nexusena-card p-5 sm:p-6" aria-labelledby="data-quality-heading">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h2 id="data-quality-heading" className="text-lg font-bold text-slate-900">
@@ -122,7 +122,7 @@ const DemoInsights = ({ assets, logs, snapshot, onOpenHistory }: {
                 </p>
             </section>
 
-            <section className="nexus-card p-5 sm:p-6" aria-labelledby="lifecycle-trace-heading">
+            <section className="nexusena-card p-5 sm:p-6" aria-labelledby="lifecycle-trace-heading">
                 <h2 id="lifecycle-trace-heading" className="text-lg font-bold text-slate-900">
                     Lifecycle timeline traceability
                 </h2>
@@ -172,7 +172,7 @@ const DemoInsights = ({ assets, logs, snapshot, onOpenHistory }: {
                         {title:'Other unresolved entries',value:summary.otherOpenEntries,icon:Activity,desc:'Open inspection / operation records'},
                     ] as const).map(card => {
                         const Icon = card.icon;
-                        return <article key={card.title} className="nexus-card p-5">
+                        return <article key={card.title} className="nexusena-card p-5">
                             <span className="inline-flex rounded-xl bg-blue-50 p-2.5 text-blue-700">
                                 <Icon size={22} aria-hidden="true" />
                             </span>
@@ -185,7 +185,7 @@ const DemoInsights = ({ assets, logs, snapshot, onOpenHistory }: {
             </section>
 
             <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-                <section className="nexus-card p-5 sm:p-6" aria-labelledby="insights-record-types">
+                <section className="nexusena-card p-5 sm:p-6" aria-labelledby="insights-record-types">
                     <h2 id="insights-record-types" className="text-lg font-bold">Recorded work by type</h2>
                     <p className="mt-1 text-sm text-slate-600">
                         Counts include resolved and unresolved entries. Each log is counted once.
@@ -212,7 +212,7 @@ const DemoInsights = ({ assets, logs, snapshot, onOpenHistory }: {
                     </p>
                 </section>
 
-                <section className="nexus-card p-5 sm:p-6" aria-labelledby="insights-equipment">
+                <section className="nexusena-card p-5 sm:p-6" aria-labelledby="insights-equipment">
                     <h2 id="insights-equipment" className="text-lg font-bold">Equipment with unresolved cases</h2>
                     <p className="mt-1 text-sm text-slate-600">
                         Open incident and maintenance entries only. Sorted by recorded workload, not risk.
@@ -248,7 +248,7 @@ const DemoInsights = ({ assets, logs, snapshot, onOpenHistory }: {
                 </section>
             </div>
 
-            <section className="nexus-card min-w-0 max-w-full overflow-hidden p-5 sm:p-6" aria-labelledby="insights-timeline">
+            <section className="nexusena-card min-w-0 max-w-full overflow-hidden p-5 sm:p-6" aria-labelledby="insights-timeline">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h2 id="insights-timeline" className="flex items-center gap-2 text-lg font-bold">
@@ -299,7 +299,7 @@ const DemoInsights = ({ assets, logs, snapshot, onOpenHistory }: {
                     {' '}{summary.outsideWindow} recorded outside it. No estimated events are added.
                 </p>
             </section>
-            <section className="nexus-card min-w-0 max-w-full p-5 sm:p-6"
+            <section className="nexusena-card min-w-0 max-w-full p-5 sm:p-6"
                 aria-labelledby="research-laboratories-heading">
                 <h2 id="research-laboratories-heading"
                     className="text-lg font-bold text-slate-900">
@@ -340,7 +340,7 @@ const DemoInsights = ({ assets, logs, snapshot, onOpenHistory }: {
                     onChooseAnother={selectedLaboratory === 'comparisons'
                         ? undefined : () => setSelectedLaboratory('comparisons')}>
                 <Suspense fallback={
-                    <p role="status" className="nexus-card p-5 text-sm text-slate-700">
+                    <p role="status" className="nexusena-card p-5 text-sm text-slate-700">
                         Loading selected fictional laboratory…
                     </p>
                 }>

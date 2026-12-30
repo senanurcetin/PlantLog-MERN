@@ -1,5 +1,5 @@
 /**
- * Deterministic, browser-rendered NEXUS PlantLog screenshot capture.
+ * Deterministic, browser-rendered NEXUSENA PlantLog screenshot capture.
  * Captures only the public synthetic guest demo; no credentials or live APIs.
  *
  * Prerequisites: VITE_PUBLIC_DEMO_ONLY=true npm run build,
@@ -30,17 +30,17 @@ async function waitForServer() {
 }
 
 const captures = [
-    { file: 'nexus-demo-overview.png', viewport: [1440, 900], tab: 'Overview', title: 'Know what needs attention.' },
-    { file: 'nexus-demo-assets.png', viewport: [1440, 900], tab: 'Asset registry', title: 'Asset registry' },
-    { file: 'nexus-demo-logs.png', viewport: [1440, 900], tab: 'Maintenance log', title: 'Shift and maintenance records.' },
-    { file: 'nexus-demo-insights.png', viewport: [1440, 900], tab: 'Demo insights', title: 'Synthetic data quality and provenance', lab: 'Controlled comparisons', labTitle: 'Controlled fictional case comparisons' },
-    { file: 'nexus-demo-insights-mobile.png', viewport: [390, 844], tab: 'Demo insights', title: 'Synthetic data quality and provenance', lab: 'Controlled comparisons', labTitle: 'Controlled fictional case comparisons' },
-    { file: 'nexus-lab-utc.png', viewport: [1440, 900], tab: 'Demo insights', title: 'Synthetic data quality and provenance', lab: 'UTC boundary cases', labTitle: 'UTC boundary & chronology laboratory' },
-    { file: 'nexus-lab-evidence-matrix.png', viewport: [1440, 900], tab: 'Demo insights', title: 'Synthetic data quality and provenance', lab: 'Six-cell evidence matrix', labTitle: 'Dual-axis evidence and eligibility matrix' },
-    { file: 'nexus-lab-review-workbench.png', viewport: [1440, 900], tab: 'Demo insights', title: 'Synthetic data quality and provenance', lab: 'Document review workbench', labTitle: 'Synthetic evidence review workbench' },
-    { file: 'nexus-scenario-lab-desktop.png', viewport: [1440, 900], tab: 'Scenario lab', title: 'Explore a maintenance case lifecycle', scenario: true },
-    { file: 'nexus-scenario-lab-mobile.png', viewport: [390, 844], tab: 'Scenario lab', title: 'Explore a maintenance case lifecycle', scenario: true },
-    { file: 'nexus-demo-mobile.png', viewport: [390, 844], tab: 'Overview', title: 'Know what needs attention.' },
+    { file: 'nexusena-demo-overview.png', viewport: [1440, 900], tab: 'Overview', title: 'Know what needs attention.' },
+    { file: 'nexusena-demo-assets.png', viewport: [1440, 900], tab: 'Asset registry', title: 'Asset registry' },
+    { file: 'nexusena-demo-logs.png', viewport: [1440, 900], tab: 'Maintenance log', title: 'Shift and maintenance records.' },
+    { file: 'nexusena-demo-insights.png', viewport: [1440, 900], tab: 'Demo insights', title: 'Synthetic data quality and provenance', lab: 'Controlled comparisons', labTitle: 'Controlled fictional case comparisons' },
+    { file: 'nexusena-demo-insights-mobile.png', viewport: [390, 844], tab: 'Demo insights', title: 'Synthetic data quality and provenance', lab: 'Controlled comparisons', labTitle: 'Controlled fictional case comparisons' },
+    { file: 'nexusena-lab-utc.png', viewport: [1440, 900], tab: 'Demo insights', title: 'Synthetic data quality and provenance', lab: 'UTC boundary cases', labTitle: 'UTC boundary & chronology laboratory' },
+    { file: 'nexusena-lab-evidence-matrix.png', viewport: [1440, 900], tab: 'Demo insights', title: 'Synthetic data quality and provenance', lab: 'Six-cell evidence matrix', labTitle: 'Dual-axis evidence and eligibility matrix' },
+    { file: 'nexusena-lab-review-workbench.png', viewport: [1440, 900], tab: 'Demo insights', title: 'Synthetic data quality and provenance', lab: 'Document review workbench', labTitle: 'Synthetic evidence review workbench' },
+    { file: 'nexusena-scenario-lab-desktop.png', viewport: [1440, 900], tab: 'Scenario lab', title: 'Explore a maintenance case lifecycle', scenario: true },
+    { file: 'nexusena-scenario-lab-mobile.png', viewport: [390, 844], tab: 'Scenario lab', title: 'Explore a maintenance case lifecycle', scenario: true },
+    { file: 'nexusena-demo-mobile.png', viewport: [390, 844], tab: 'Overview', title: 'Know what needs attention.' },
 ];
 
 async function main() {
@@ -87,9 +87,9 @@ async function main() {
                     await page.getByRole('button', { name: capture.tab, exact: true }).click();
                 }
                 await page.getByRole('heading', { name: capture.title, exact: true }).waitFor();
-                const brand = page.getByRole('img', { name: 'NEXUS' }).first();
+                const brand = page.getByRole('img', { name: 'NEXUSENA' }).first();
                 assert.equal(await brand.evaluate(el => el.complete && el.naturalWidth > 0), true,
-                    'Official NEXUS logo failed to load');
+                    'Official NEXUSENA logo failed to load');
                 if (capture.tab === 'Demo insights') {
                     assert.equal(await page.getByText('12 / 12 eligible rows').isVisible(), true);
                     assert.equal(await page.getByText('Check passed', { exact: true }).count(), 8);

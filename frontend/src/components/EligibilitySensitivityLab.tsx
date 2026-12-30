@@ -11,7 +11,7 @@ const EligibilitySensitivityLab = ({ assets, logs, snapshot }: {
     const cases = buildEligibilitySensitivity(assets, logs, snapshot);
     const current = cases.find(item => item.id === selected) || cases[0];
     return (
-        <section className="nexus-card min-w-0 max-w-full overflow-hidden p-5 sm:p-6"
+        <section className="nexusena-card min-w-0 max-w-full overflow-hidden p-5 sm:p-6"
             aria-labelledby="eligibility-lab-heading">
             <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="max-w-3xl">

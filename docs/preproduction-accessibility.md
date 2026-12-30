@@ -2,7 +2,7 @@
 
 **Pre-production engineering evidence, not an accessibility certification.**
 
-The public PlantLog/NEXUS demo contains only synthetic data. A Chromium-based
+The public PlantLog/NEXUSENA demo contains only synthetic data. A Chromium-based
 `axe-core` check runs against a locally built Vite static frontend without
 starting the authenticated API or accessing MongoDB.
 

@@ -57,7 +57,7 @@ assert.equal(manifest.captures.length, 11, 'All eleven guest views must be captu
 
 const listed = new Set();
 for (const entry of manifest.captures) {
-    assert.match(entry.file, /^nexus-[a-z-]+\.png$/);
+    assert.match(entry.file, /^nexusena-[a-z-]+\.png$/);
     assert.ok(!listed.has(entry.file), 'Duplicate screenshot in manifest: ' + entry.file);
     listed.add(entry.file);
     assert.ok([390, 1440].includes(entry.viewport.width));
@@ -77,9 +77,9 @@ assert.deepEqual(onDisk, [...listed].sort(), 'Undocumented or missing screenshot
 for (const obsolete of [
     'screenshots-manifest.json',
     'demo-verification-2026-10-21.md',
-    'nexus-demo-overview.png',
-    'nexus-demo-insights.png',
-    'nexus-demo-mobile.png',
+    'nexusena-demo-overview.png',
+    'nexusena-demo-insights.png',
+    'nexusena-demo-mobile.png',
 ]) {
     assert.equal(existsSync(path.join(docs, obsolete)), false,
         'Outdated root-level visual/report document remains: ' + obsolete);

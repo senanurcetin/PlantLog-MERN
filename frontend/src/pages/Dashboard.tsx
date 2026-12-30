@@ -124,7 +124,7 @@ const Dashboard = () => {
                         <div className="mt-6 flex items-start gap-3 text-sm text-slate-300"><Activity className="h-5 w-5 text-[#4EA8FF] shrink-0" aria-hidden="true" />See the equipment inventory</div>
                         <div className="mt-4 flex items-start gap-3 text-sm text-slate-300"><AlertTriangle className="h-5 w-5 text-amber-300 shrink-0" aria-hidden="true" />Track unresolved work</div>
                     </div>
-                    <Link to="/assets" className="mt-8 nexus-action text-sm font-bold text-center py-3 rounded-lg">Explore assets</Link>
+                    <Link to="/assets" className="mt-8 nexusena-action text-sm font-bold text-center py-3 rounded-lg">Explore assets</Link>
                 </section>
             </div>
         </div>

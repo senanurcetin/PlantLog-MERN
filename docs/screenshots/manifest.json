@@ -1,13 +1,13 @@
 {
-  "captureDateUTC": "2026-10-26",
-  "sourceCommit": "45152fa4895f818098a0440747eb4ea63c377382",
+  "captureDateUTC": "2026-12-30",
+  "sourceCommit": "local-development",
   "captureMethod": "isolated local browser from public-demo-only Vite build; not an HTTP screenshot of the live domain",
   "mode": "VITE_PUBLIC_DEMO_ONLY=true; production-equivalent Vite build; local Chromium",
   "sourceData": "frontend/src/demo/fixture.json (8 fictional assets, 12 fictional logs)",
   "liveDeploymentVerified": false,
   "captures": [
     {
-      "file": "nexus-demo-overview.png",
+      "file": "nexusena-demo-overview.png",
       "tab": "Overview",
       "viewport": {
         "width": 1440,
@@ -16,10 +16,10 @@
       "fullPage": true,
       "scenarioPhase": null,
       "selectedLaboratory": null,
-      "sha256": "6de0ee1f6dff5296c84ee2389ad518598763c48222c3eacb41a1518096b268a5"
+      "sha256": "650d6440411bca04ac8b681bbb2c191d095ac90acaa3a99e0789acecb798bb35"
     },
     {
-      "file": "nexus-demo-assets.png",
+      "file": "nexusena-demo-assets.png",
       "tab": "Asset registry",
       "viewport": {
         "width": 1440,
@@ -28,10 +28,10 @@
       "fullPage": true,
       "scenarioPhase": null,
       "selectedLaboratory": null,
-      "sha256": "ca54826c75cd5956bb5ab5331641588ef09e300e8d68653713e42ad7853762c5"
+      "sha256": "e5cb212d90ddcf19a06906a8ee9c89d4476836c0c7742f838303752948a5a18c"
     },
     {
-      "file": "nexus-demo-logs.png",
+      "file": "nexusena-demo-logs.png",
       "tab": "Maintenance log",
       "viewport": {
         "width": 1440,
@@ -40,10 +40,10 @@
       "fullPage": true,
       "scenarioPhase": null,
       "selectedLaboratory": null,
-      "sha256": "cfb6a567e50373e2f92e96b06596341c86d553dc7f17436d2a861e6005801d76"
+      "sha256": "fb8c6e5043be027db7dce16a516395f00be57193f1f9ba98a06b0259798b1a4c"
     },
     {
-      "file": "nexus-demo-insights.png",
+      "file": "nexusena-demo-insights.png",
       "tab": "Demo insights",
       "viewport": {
         "width": 1440,
@@ -52,10 +52,10 @@
       "fullPage": true,
       "scenarioPhase": null,
       "selectedLaboratory": "Controlled comparisons",
-      "sha256": "cc20e4eb3653f463c5e8f1b8c4c3820674828fc89126172e1d4911ac95bb561c"
+      "sha256": "bfd6779aacefcda12fef6c55fcf1046572620c3ae22f411d3c7e7fe71fb5dba1"
     },
     {
-      "file": "nexus-demo-insights-mobile.png",
+      "file": "nexusena-demo-insights-mobile.png",
       "tab": "Demo insights",
       "viewport": {
         "width": 390,
@@ -64,10 +64,10 @@
       "fullPage": true,
       "scenarioPhase": null,
       "selectedLaboratory": "Controlled comparisons",
-      "sha256": "38e7e35beff63f9e35153ce77c795938a5420ea086d7cb6b9bf96c97ce6e058a"
+      "sha256": "7ac784e58480e79608eb2b3fa0aae9682bc014b77b88c3c2d3d01da55edc528f"
     },
     {
-      "file": "nexus-lab-utc.png",
+      "file": "nexusena-lab-utc.png",
       "tab": "Demo insights",
       "viewport": {
         "width": 1440,
@@ -76,10 +76,10 @@
       "fullPage": true,
       "scenarioPhase": null,
       "selectedLaboratory": "UTC boundary cases",
-      "sha256": "9ea9d7e78a56cec3b65ebc6a200ef2ba625227b9ce0e8758b7fb944b026fec2c"
+      "sha256": "14bad70e6463b575e9ca531b313b267d96b5da598ef3fe0aba69d5a08df884b8"
     },
     {
-      "file": "nexus-lab-evidence-matrix.png",
+      "file": "nexusena-lab-evidence-matrix.png",
       "tab": "Demo insights",
       "viewport": {
         "width": 1440,
@@ -88,10 +88,10 @@
       "fullPage": true,
       "scenarioPhase": null,
       "selectedLaboratory": "Six-cell evidence matrix",
-      "sha256": "92a329953680c97089bf08b1332c4dc2afc771e5858ef7aae45133a594d88383"
+      "sha256": "e0f287370382717cd2ef98fa5c2d0578213961164cb50899c8b459fdf192b2c1"
     },
     {
-      "file": "nexus-lab-review-workbench.png",
+      "file": "nexusena-lab-review-workbench.png",
       "tab": "Demo insights",
       "viewport": {
         "width": 1440,
@@ -100,10 +100,10 @@
       "fullPage": true,
       "scenarioPhase": null,
       "selectedLaboratory": "Document review workbench",
-      "sha256": "3ecf0c797c5ea90044b0e4f19af3148352fb4d77b109488dd61fb9cef93a89ad"
+      "sha256": "278640a9a8e57654edba5fab98d68c64082a51c741317e3d7ba2a562b56ecde5"
     },
     {
-      "file": "nexus-scenario-lab-desktop.png",
+      "file": "nexusena-scenario-lab-desktop.png",
       "tab": "Scenario lab",
       "viewport": {
         "width": 1440,
@@ -112,10 +112,10 @@
       "fullPage": true,
       "scenarioPhase": "in_progress",
       "selectedLaboratory": null,
-      "sha256": "36299a945cc43085ff6a1e168760789a4f3b17aee0a69156ee85320576eef0cd"
+      "sha256": "96c9db4f238cfc8525550ed7d026f25a94c449a33ac856b2c73f7c0c4262ddc8"
     },
     {
-      "file": "nexus-scenario-lab-mobile.png",
+      "file": "nexusena-scenario-lab-mobile.png",
       "tab": "Scenario lab",
       "viewport": {
         "width": 390,
@@ -124,10 +124,10 @@
       "fullPage": true,
       "scenarioPhase": "in_progress",
       "selectedLaboratory": null,
-      "sha256": "0d4d94c1a52982c9a73eaa1f3477e16542a3fe1c88170c9a3a743c0d72bb360b"
+      "sha256": "4ef66a54b47baa1beaa592a37a78e3693796944cde46ebe4bc219c86af0d4ca5"
     },
     {
-      "file": "nexus-demo-mobile.png",
+      "file": "nexusena-demo-mobile.png",
       "tab": "Overview",
       "viewport": {
         "width": 390,
@@ -136,7 +136,7 @@
       "fullPage": true,
       "scenarioPhase": null,
       "selectedLaboratory": null,
-      "sha256": "e956d2f23effdc1eb21009014de480581515277e8bd655a16fe4aaeda848baa4"
+      "sha256": "6e8d1566853551cd0caef0964b7116a76f32b8e9b661d1e959775a0e9487f4f5"
     }
   ]
 }

@@ -20,7 +20,7 @@ const EvidenceMatrixLab = ({ assets, logs, snapshot }: {
     }), [assets, logs, snapshot]);
     const report = matrix[dataset];
     return (
-        <section className="nexus-card min-w-0 max-w-full overflow-hidden p-5 sm:p-6"
+        <section className="nexusena-card min-w-0 max-w-full overflow-hidden p-5 sm:p-6"
             aria-labelledby="evidence-matrix-heading">
             <h2 id="evidence-matrix-heading" className="text-lg font-bold text-slate-900">
                 Dual-axis evidence and eligibility matrix

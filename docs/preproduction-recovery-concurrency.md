@@ -3,7 +3,7 @@
 **Status: engineering evidence only — NOT a production backup/DR plan.**
 
 PlantLog's real API and MongoDB are limited to local development and disposable
-CI services. The public NEXUS/Vercel experience is a static synthetic demo,
+CI services. The public NEXUSENA/Vercel experience is a static synthetic demo,
 not a backed-up or operational industrial installation.
 
 ## Synthetic MongoDB restore exercise
