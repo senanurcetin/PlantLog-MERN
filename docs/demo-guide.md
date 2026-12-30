@@ -12,7 +12,7 @@ npm run build
 npm run dev
 ```
 
-**Live public demo:** https://plantlog-nexus-demo.vercel.app/demo (NEXUSENA 2.0 branding). Opening the project root also leads to `/demo` on this static, guest-only deployment.
+**Live public demo:** https://plantlog-nexusena-demo.vercel.app/demo (NEXUSENA 2.0 branding). Opening the project root also leads to `/demo` on this static, guest-only deployment.
 
 Open `http://localhost:5173/demo` in local development mode. The browser route is also accessible from the login screen via **Explore demo**.
 
